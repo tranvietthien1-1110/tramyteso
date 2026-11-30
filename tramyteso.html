@@ -1,0 +1,4165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trạm Y Tế Số Vùng Cao – Đà Nẵng & Quảng Nam</title>
+  <style>
+    /* =====================================================================
+       THIẾT KẾ PHẲNG Y TẾ CHUYÊN NGHIỆP – TƯƠNG PHẢN CAO (WCAG AAA/AA)
+       KHÔNG gradient, KHÔNG box-shadow, KHÔNG animation thừa, bo góc <= 4px
+       ===================================================================== */
+    :root {
+      --bg-page: #FFFFFF;
+      --bg-subtle: #F5F7FA;
+      --bg-muted: #E5E7EB;
+      --text-main: #111827;
+      --text-secondary: #1F2937;
+      --text-muted: #374151;
+      --border-light: #CBD5E1;
+      --border-strong: #111827;
+
+      /* Màu chức năng y tế tương phản cao chuẩn WCAG */
+      --primary: #0B5D3B;
+      --primary-hover: #08442B;
+      --primary-soft: #E6F4EE;
+      --blue: #0D47A1;
+      --blue-hover: #08306B;
+      --blue-soft: #E8F0FE;
+
+      /* Cảnh báo 4 mức chuẩn Bộ Y tế */
+      --red: #B91C1C;
+      --red-soft: #FEE2E2;
+      --orange: #9A3412;
+      --orange-soft: #FFEDD5;
+      --yellow-bg: #FEF3C7;
+      --yellow-text: #92400E;
+      --yellow-border: #92400E;
+      --green: #0B5D3B;
+      --green-soft: #E6F4EE;
+
+      --radius: 3px;
+      --touch-min: 48px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Giao diện Người dân chữ to hơn để hỗ trợ người cao tuổi & đồng bào */
+    body.citizen-mode {
+      font-size: 18px;
+    }
+
+    h1, h2, h3, h4, p, ul, ol {
+      margin-top: 0;
+    }
+
+    h1 { font-size: 1.65rem; line-height: 1.3; margin-bottom: 0.75rem; color: var(--text-main); }
+    h2 { font-size: 1.35rem; line-height: 1.35; margin-bottom: 0.75rem; color: var(--text-main); }
+    h3 { font-size: 1.15rem; line-height: 1.4; margin-bottom: 0.5rem; color: var(--text-main); }
+    p { margin-bottom: 0.75rem; color: var(--text-secondary); }
+
+    a { color: var(--blue); text-decoration: underline; }
+
+    /* Thanh trạng thái Offline-First cố định trên cùng */
+    .offline-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: #111111;
+      color: #FFFFFF;
+      border-bottom: 2px solid #111111;
+      padding: 8px 16px;
+    }
+
+    .offline-bar.is-offline {
+      background-color: var(--yellow-bg);
+      color: var(--yellow-text);
+      border-bottom: 2px solid var(--yellow-border);
+    }
+
+    .offline-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .offline-status-text {
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: #22C55E;
+      border: 1px solid #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .offline-bar.is-offline .status-dot {
+      background-color: var(--red);
+      border-color: var(--yellow-text);
+    }
+
+    .offline-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Header chính của ứng dụng */
+    .app-header {
+      background-color: var(--bg-subtle);
+      border-bottom: 2px solid var(--border-strong);
+      padding: 12px 16px;
+    }
+
+    .app-header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .header-user-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-chip {
+      padding: 8px 12px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    /* Container chính */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      width: 100%;
+    }
+
+    .container-narrow {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Phân tách khu vực phẳng, không lạm dụng card lồng nhau */
+    .section {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    .panel {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .panel-subtle {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .panel-strong {
+      background-color: #FFFFFF;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    /* Hệ thống nút bấm – Vùng chạm tối thiểu 48px-56px */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: var(--touch-min);
+      padding: 10px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: inherit;
+      line-height: 1.25;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      border-radius: var(--radius);
+      border: 2px solid var(--border-strong);
+      background-color: #FFFFFF;
+      color: var(--text-main);
+    }
+
+    .btn:hover, .btn:focus-visible {
+      background-color: var(--bg-muted);
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+    }
+
+    .btn-lg {
+      min-height: 56px;
+      padding: 14px 22px;
+      font-size: 1.08rem;
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background-color: var(--primary-hover); border-color: var(--primary-hover); }
+
+    .btn-blue {
+      background-color: var(--blue);
+      border-color: var(--blue);
+      color: #FFFFFF;
+    }
+    .btn-blue:hover { background-color: var(--blue-hover); border-color: var(--blue-hover); }
+
+    .btn-danger {
+      background-color: var(--red);
+      border-color: var(--red);
+      color: #FFFFFF;
+    }
+    .btn-danger:hover { background-color: #8E1515; border-color: #8E1515; }
+
+    .btn-warning {
+      background-color: var(--orange);
+      border-color: var(--orange);
+      color: #FFFFFF;
+    }
+    .btn-warning:hover { background-color: #8C3F07; border-color: #8C3F07; }
+
+    .btn-dark {
+      background-color: #111111;
+      border-color: #111111;
+      color: #FFFFFF;
+    }
+    .btn-dark:hover { background-color: #333333; }
+
+    .btn-inverted {
+      background-color: #FFFFFF;
+      border: 1px solid #FFFFFF;
+      color: #111111;
+      min-height: 40px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+    }
+
+    .offline-bar.is-offline .btn-inverted {
+      background-color: var(--yellow-text);
+      border-color: var(--yellow-text);
+      color: #FFFFFF;
+    }
+
+    /* Hệ thống Banner & Cảnh báo */
+    .banner {
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 2px solid var(--border-strong);
+      margin-bottom: 16px;
+    }
+
+    .banner-disclaimer {
+      background-color: var(--yellow-bg);
+      border-color: var(--yellow-border);
+      color: var(--yellow-text);
+    }
+
+    .banner-red {
+      background-color: var(--red-soft);
+      border-color: var(--red);
+      color: #7F1D1D;
+    }
+
+    .banner-red-solid {
+      background-color: var(--red);
+      border-color: var(--red);
+      color: #FFFFFF;
+    }
+
+    .banner-orange {
+      background-color: var(--orange-soft);
+      border-color: var(--orange);
+      color: #7C2D12;
+    }
+
+    .banner-yellow {
+      background-color: var(--yellow-bg);
+      border-color: var(--yellow-border);
+      color: var(--yellow-text);
+    }
+
+    .banner-green {
+      background-color: var(--green-soft);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .banner-info {
+      background-color: var(--blue-soft);
+      border-color: var(--blue);
+      color: #00335A;
+    }
+
+    /* Nhãn phân tầng mức nguy cơ */
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .badge-red { background-color: var(--red); color: #FFFFFF; border-color: var(--red); }
+    .badge-orange { background-color: var(--orange); color: #FFFFFF; border-color: var(--orange); }
+    .badge-yellow { background-color: var(--yellow-bg); color: var(--yellow-text); border-color: var(--yellow-border); }
+    .badge-green { background-color: var(--green); color: #FFFFFF; border-color: var(--green); }
+    .badge-neutral { background-color: var(--bg-muted); color: var(--text-main); border-color: var(--border-light); }
+
+    /* Biểu mẫu nhập liệu chuẩn vùng bấm lớn */
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .form-hint {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text-main);
+      background-color: #FFFFFF;
+      border: 2px solid #666666;
+      border-radius: var(--radius);
+    }
+
+    .form-control:focus {
+      outline: 2px solid var(--blue);
+      outline-offset: 1px;
+      border-color: var(--blue);
+    }
+
+    textarea.form-control {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    /* Bộ nhập số có nút +/- lớn cho Người dân / Người lớn tuổi */
+    .stepper-box {
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+    }
+
+    .stepper-btn {
+      min-width: 52px;
+      min-height: 52px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .stepper-btn:hover {
+      background-color: var(--bg-muted);
+    }
+
+    .stepper-input {
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+      min-height: 52px;
+    }
+
+    /* Hệ thống lưới responsive linh hoạt */
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .flex-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .flex-between {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Thanh Tab điều hướng lớn, phẳng, dễ bấm trên mobile */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 2px solid var(--border-strong);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    .nav-tab {
+      min-height: 48px;
+      padding: 10px 16px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      font-family: inherit;
+      background-color: var(--bg-subtle);
+      color: var(--text-main);
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-tab.active {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    /* Bảng dữ liệu có cuộn ngang an toàn trên mobile */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      margin-bottom: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+      background-color: #FFFFFF;
+    }
+
+    th, td {
+      padding: 12px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+
+    /* Bảng hướng dẫn sử dụng phẳng 1px, chữ tương phản cao */
+    .guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      background-color: #FFFFFF;
+    }
+
+    .guide-table th,
+    .guide-table td {
+      border: 1px solid var(--border-light);
+      padding: 14px 12px;
+      vertical-align: top;
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    .guide-table th {
+      background-color: var(--bg-subtle);
+      border-bottom: 2px solid var(--border-strong);
+      font-weight: 800;
+    }
+
+    .guide-role-cell {
+      background-color: var(--bg-subtle);
+      width: 21%;
+    }
+
+    /* Icon SVG cho mục sàng lọc & minh họa sơ cứu */
+    .svg-icon-inline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+      background-color: var(--bg-subtle);
+    }
+
+    .aid-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .aid-illus-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .aid-illus-box {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius);
+      background-color: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Danh sách kiểm tra triệu chứng vùng cao */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px;
+      min-height: 52px;
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius);
+      background-color: #FFFFFF;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .check-item.checked {
+      border-color: var(--primary);
+      background-color: var(--primary-soft);
+    }
+
+    /* Sổ tay sơ cứu 2 cột đối lập Nên làm / Không làm */
+    .aid-do {
+      border: 2px solid var(--green);
+      background-color: var(--green-soft);
+      padding: 14px;
+      border-radius: var(--radius);
+    }
+
+    .aid-dont {
+      border: 2px solid var(--red);
+      background-color: var(--red-soft);
+      padding: 14px;
+      border-radius: var(--radius);
+    }
+
+    .aid-list {
+      padding-left: 20px;
+      margin-bottom: 0;
+    }
+
+    .aid-list li {
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    /* Thanh chọn nhanh 7 tình huống sơ cứu */
+    .aid-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding: 12px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius);
+    }
+
+    .aid-filter-btn {
+      min-height: 44px;
+      padding: 8px 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      font-family: inherit;
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+
+    .aid-filter-btn:hover {
+      background-color: var(--bg-muted);
+    }
+
+    .aid-filter-btn.active {
+      background-color: var(--red);
+      color: #FFFFFF;
+      border-color: var(--red);
+    }
+
+    /* Thanh tiến độ phẳng (Analytics KPI) */
+    .progress-track {
+      width: 100%;
+      height: 24px;
+      background-color: var(--bg-muted);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+    }
+
+    .kpi-value {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text-main);
+    }
+
+    .kpi-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    /* Hộp thông báo nội tuyến thay thế hoàn toàn alert() */
+    .toast-banner {
+      max-width: 1200px;
+      margin: 12px auto 0;
+      padding: 12px 16px;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius);
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Modal phẳng tương phản cao */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(17, 17, 17, 0.72);
+      z-index: 200;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 20px 12px;
+      overflow-y: auto;
+    }
+
+    .modal-box {
+      background-color: #FFFFFF;
+      border: 2px solid #111111;
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 820px;
+      padding: 20px;
+      margin: auto 0;
+    }
+
+    /* Khung mã QR */
+    .qr-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px;
+      background-color: #FFFFFF;
+      border: 2px solid #111111;
+      border-radius: var(--radius);
+    }
+
+    .qr-code-text {
+      font-family: monospace;
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-top: 6px;
+      letter-spacing: 0.05em;
+    }
+
+    /* Biểu đồ SVG đáp ứng khung hình */
+    .chart-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-light);
+      padding: 12px;
+      background-color: #FFFFFF;
+      border-radius: var(--radius);
+    }
+
+    .chart-wrap svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* Khung ảnh tổn thương hội chẩn */
+    .lesion-preview {
+      max-width: 260px;
+      max-height: 200px;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius);
+      display: block;
+      margin-top: 8px;
+    }
+
+    /* Thanh gọi khẩn cấp ở đầu giao diện Người dân */
+    .emergency-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    /* Footer */
+    .app-footer {
+      border-top: 2px solid var(--border-strong);
+      background-color: var(--bg-subtle);
+      padding: 18px 16px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .app-footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Responsive Tablet */
+    @media (max-width: 960px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    /* Responsive Mobile */
+    @media (max-width: 640px) {
+      .grid-4, .grid-3, .grid-2, .emergency-strip {
+        grid-template-columns: 1fr;
+      }
+      .nav-tabs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .nav-tab {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        padding: 10px 8px;
+        font-size: 0.92rem;
+      }
+      .btn {
+        min-height: 52px;
+      }
+      .container {
+        padding: 14px 12px 36px;
+      }
+      h1 { font-size: 1.42rem; }
+      h2 { font-size: 1.22rem; }
+
+      /* Xếp khối dễ đọc cho bảng Hướng dẫn sử dụng trên màn hình nhỏ */
+      .guide-table-wrap {
+        border: none;
+        overflow-x: visible;
+      }
+      .guide-table {
+        min-width: 0;
+      }
+      .guide-table thead {
+        display: none;
+      }
+      .guide-table tbody,
+      .guide-table tr,
+      .guide-table td {
+        display: block;
+        width: 100%;
+      }
+      .guide-table tr {
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius);
+        margin-bottom: 14px;
+        background-color: #FFFFFF;
+      }
+      .guide-table td {
+        border: none;
+        border-bottom: 1px solid var(--border-light);
+        padding: 12px;
+      }
+      .guide-table td:last-child {
+        border-bottom: none;
+      }
+      .guide-table td.guide-role-cell {
+        width: 100%;
+        border-bottom: 2px solid var(--border-strong);
+      }
+      .guide-table td[data-label]::before {
+        content: attr(data-label);
+        display: block;
+        font-weight: 800;
+        color: var(--primary);
+        margin-bottom: 4px;
+        font-size: 0.92rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- THANH TRẠNG THÁI OFFLINE-FIRST & TIỆN ÍCH CỐ ĐỊNH -->
+  <div id="offline-bar" class="offline-bar no-print" role="status" aria-live="polite"></div>
+
+  <!-- HEADER ỨNG DỤNG -->
+  <header id="app-header" class="app-header no-print"></header>
+
+  <!-- KHU VỰC THÔNG BÁO NỘI TUYẾN (KHÔNG DÙNG ALERT) -->
+  <div id="toast-root" class="no-print" aria-live="polite"></div>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <main id="app-root" class="container"></main>
+
+  <!-- CHÂN TRANG -->
+  <footer class="app-footer no-print">
+    <div class="app-footer-inner">
+      <div>
+        <strong>Trạm Y Tế Số Vùng Cao – Đà Nẵng & Quảng Nam</strong><br>
+        Mô hình thí điểm • Phối hợp: Trạm Y tế xã và cộng đồng địa phương.
+      </div>
+      <div class="flex-row">
+        <button type="button" class="btn btn-sm" onclick="app.promptResetDemo()">Khôi phục dữ liệu mẫu</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CỬA SỔ MODAL -->
+  <div id="modal-root" class="no-print"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. TỪ ĐIỂN SONG NGỮ THÍ ĐIỂM: TIẾNG VIỆT (vi) / TIẾNG CƠ TU (cotu)
+         ===================================================================== */
+      const I18N = {
+        vi: {
+          appName: 'TRẠM Y TẾ SỐ VÙNG CAO',
+          appSub: 'Thí điểm địa bàn Đà Nẵng – Quảng Nam (Offline-First)',
+          call115: 'Gọi khẩn cấp 115',
+          callStation: 'Gọi Trạm Y tế xã',
+          firstAidBtn: 'SƠ CỨU KHẨN CẤP ',
+          logout: 'Đăng xuất',
+          backHome: 'Về trang chủ',
+          citizenPortal: 'Cổng Người dân',
+          staffPortal: 'Cổng Cán bộ Y tế xã ',
+          tabProfile: 'Hồ sơ & Mã QR',
+          tabVitals: 'Nhập 6 chỉ số',
+          tabMeds: 'Lịch nhắc (1 chạm)',
+          tabScreening: 'Sàng lọc bệnh',
+          tabFirstAid: 'Sơ cứu Offline',
+          lblBp: 'Huyết áp (mmHg)',
+          lblHr: 'Nhịp tim (lần/phút)',
+          lblTemp: 'Nhiệt độ (°C)',
+          lblSpo2: 'SpO2 (%)',
+          lblGlucose: 'Đường huyết (mmol/L)',
+          lblBmi: 'Chỉ số BMI',
+          saveVitals: 'Lưu 6 chỉ số & Đánh giá ngay',
+          markTaken: 'Đánh dấu ĐÃ UỐNG',
+          takenDone: 'Đã uống hôm nay',
+          doTitle: 'NÊN LÀM NGAY',
+          dontTitle: 'TUYỆT ĐỐI KHÔNG LÀM'
+        },
+        cotu: {
+          appName: 'ĐONG Y TẾ SỐ KƠ-TU / TRẠM Y TẾ SỐ',
+          appSub: 'Đà Nẵng – Quảng Nam (Bơ-lơng Offline-First)',
+          call115: 'Kơ-lơng khẩn cấp 115',
+          callStation: 'Kơ-lơng Đong Y tế xã',
+          firstAidBtn: 'PƠ-RƠNG KƠ-LƠNG / SƠ CỨU ',
+          logout: 'Lêh / Đăng xuất',
+          backHome: 'Chơ-vơ / Về trang chủ',
+          citizenPortal: 'Cổng Pơ-nuih / Người dân',
+          staffPortal: 'Cổng Cán bộ Y tế xã ',
+          tabProfile: 'Hồ sơ & Mã QR',
+          tabVitals: 'Chơ-pă 6 chỉ số',
+          tabMeds: 'Ngớt dơ-nơng / Thuốc',
+          tabScreening: 'Pơ-xă bơ-nă / Sàng lọc',
+          tabFirstAid: 'Pơ-rơng / Sơ cứu',
+          lblBp: 'Pơ-nhơng bhơơr / Huyết áp (mmHg)',
+          lblHr: 'Pơ-nhơng pơ-lơơm / Nhịp tim',
+          lblTemp: 'Tơ-ngoh / Nhiệt độ (°C)',
+          lblSpo2: 'Kơ-hiăng / SpO2 (%)',
+          lblGlucose: 'Đường huyết (mmol/L)',
+          lblBmi: 'Kơ-chăk / Chỉ số BMI',
+          saveVitals: 'Lưu chỉ số & Pơ-xă ngay',
+          markTaken: 'Đã ngớt dơ-nơng / ĐÃ UỐNG',
+          takenDone: 'Đã uống hôm nay',
+          doTitle: 'BƠ-RƠH LÂM / NÊN LÀM NGAY',
+          dontTitle: 'ĐƠ-KƠH LÂM / KHÔNG ĐƯỢC LÀM'
+        }
+      };
+
+      /* =====================================================================
+         2. DANH SÁCH TÀI KHOẢN MẶC ĐỊNH PHÂN TÁCH THEO 2 CỔNG + MÃ XÁC THỰC ĐĂNG KÝ
+         ===================================================================== */
+      const AUTH_ACCOUNTS = [
+        { username: 'nd01', pass: '123456', role: 'citizen', name: 'Hồ Văn A', citizenId: 'BN001', familyIds: ['BN001', 'BN006'] },
+        { username: 'nd02', pass: '123456', role: 'citizen', name: 'Bhnướch Thị B', citizenId: 'BN002', familyIds: ['BN002'] },
+        { username: 'nd03', pass: '123456', role: 'citizen', name: 'Alăng Văn C', citizenId: 'BN003', familyIds: ['BN003'] },
+        { username: 'cbyt_admin', pass: 'admin123', role: 'staff', name: 'BS. Trần Viết Thiện', title: 'Trưởng Trạm Y tế xã ' }
+      ];
+
+      const STAFF_REGISTER_CODE = 'TYT2026';
+
+      const VILLAGES = [
+        { name: 'Thôn A Rớc', riskTargetPop: 24 },
+        { name: 'Thôn Kinonh', riskTargetPop: 22 },
+        { name: 'Thôn Pà Ong', riskTargetPop: 18 },
+        { name: 'Thôn Giằng', riskTargetPop: 20 },
+        { name: 'Thôn Tà Lang', riskTargetPop: 16 }
+      ];
+
+      const PRIORITY_OPTIONS = [
+        'Người cao tuổi',
+        'Phụ nữ mang thai',
+        'Trẻ em dưới 6 tuổi',
+        'Tăng huyết áp',
+        'Đái tháo đường',
+        'Bệnh hô hấp mạn tính'
+      ];
+
+      const SCREENING_GROUPS = [
+        {
+          id: 'infectious',
+          title: 'Nhóm 1: Truyền nhiễm & Ổ dịch biên giới (Gắn vị trí thôn/bản)',
+          items: [
+            { id: 'dengue', disease: 'Sốt xuất huyết', icon: '🦟', label: 'Sốt xuất huyết: Sốt cao đột ngột, đau đầu/hốc mắt, chấm xuất huyết dưới da, chảy máu chân răng' },
+            { id: 'malaria', disease: 'Sốt rét', icon: '🌡️', label: 'Sốt rét vùng rừng núi: Rét run từng cơn, sốt nóng, vã mồ hôi, mới đi rừng hoặc ngủ rẫy về' }
+          ]
+        },
+        {
+          id: 'general',
+          title: 'Nhóm 2: Hô hấp, Tiêu hóa, Da liễu & Dinh dưỡng trẻ em',
+          items: [
+            { id: 'pneumonia', disease: 'Viêm phổi / Cúm mùa', icon: '🫁', label: 'Hô hấp / Cúm mùa: Ho nhiều, sốt, khó thở, thở rút lõm ngực (trẻ em/người cao tuổi)' },
+            { id: 'digestive', disease: 'Tiêu hóa do nguồn nước', icon: '💧', label: 'Tiêu hóa nguồn nước: Tiêu chảy nhiều lần, đau bụng, nôn ói, dùng nước khe/suối chưa đun sôi' },
+            { id: 'skin', disease: 'Ký sinh trùng / Ngoài da', icon: '🩹', label: 'Ký sinh trùng & Da liễu: Ngứa nhiều về đêm, nổi mẩn đỏ, mụn nước, nấm da/ghẻ' },
+            { id: 'nutrition', disease: 'Suy dinh dưỡng trẻ em', icon: '👶', label: 'Dinh dưỡng trẻ em: Trẻ chậm tăng cân, biếng ăn kéo dài, xanh xao, phù nhẹ' }
+          ]
+        }
+      ];
+
+      /* =====================================================================
+         3. CẨM NANG SƠ CỨU VÙNG CAO – 7 TÌNH HUỐNG (HOẠT ĐỘNG 100% OFFLINE)
+         ===================================================================== */
+      const FIRST_AID_DATA = [
+        {
+          id: 'snake',
+          icon: '🐍',
+          shortTitle: '🐍 Rắn cắn',
+          title: '1. Xử trí Rắn cắn (Nương rẫy / Rừng)',
+          urgentNote: 'Giữ bình tĩnh, hạn chế vận động tối đa, gọi ngay Trạm Y tế xã hoặc 115 để chuẩn bị huyết thanh kháng nọc.',
+          doList: [
+            'Đưa nạn nhân ra khỏi khu vực có rắn, đặt nằm yên, trấn an tinh thần để giảm nhịp tim.',
+            'Cố định chi bị cắn bằng nẹp gỗ/tre, giữ vị trí vết cắn thấp hơn mức tim.',
+            'Tháo ngay nhẫn, đồng hồ, vòng tay, quần áo chật quanh vùng bị cắn trước khi sưng phù.',
+            'Rửa nhẹ vết cắn bằng nước sạch hoặc xà phòng nhẹ; băng ép nhẹ bất động chi (nếu nghi rắn hổ, không thắt chặt).',
+            'Ghi nhớ đặc điểm, màu sắc con rắn (hoặc chụp ảnh từ xa nếu an toàn) và chuyển ngay đến cơ sở y tế.'
+          ],
+          dontList: [
+            'TUYỆT ĐỐI KHÔNG rạch vết cắn, không chích lể, không dùng miệng hút nọc độc.',
+            'TUYỆT ĐỐI KHÔNG garô thắt chặt làm tắc hoàn toàn mạch máu (gây hoại tử chi).',
+            'TUYỆT ĐỐI KHÔNG đắp lá cây, thuốc nam, tro bếp hay chườm đá lên vết cắn.',
+            'TUYỆT ĐỐI KHÔNG cho nạn nhân tự đi bộ, chạy hoặc uống rượu/chất kích thích.'
+          ]
+        },
+        {
+          id: 'mushroom',
+          icon: '🍄',
+          shortTitle: '🍄 Nấm rừng',
+          title: '2. Ngộ độc Nấm rừng',
+          urgentNote: 'Mọi ca nghi ăn nhầm nấm lạ đều cần đưa tới cơ sở y tế ngay, kể cả những người cùng ăn nhưng chưa có triệu chứng.',
+          doList: [
+            'Gọi ngay 115 hoặc Trạm Y tế xã, chuẩn bị phương tiện chuyển tuyến ngay lập tức.',
+            'Nếu nạn nhân CÒN TỈNH TÁO hoàn toàn và mới ăn dưới 1–2 giờ: cho uống nhiều nước sạch ấm và kích thích gây nôn an toàn.',
+            'Nếu nạn nhân buồn nôn nhiều hoặc lơ mơ: đặt nằm nghiêng an toàn để tránh sặc chất nôn vào phổi.',
+            'Cho uống than hoạt tính (nếu có sẵn trong tủ thuốc y tế thôn bản) và bù Oresol từng ngụm nhỏ nếu còn tỉnh.',
+            'Thu gom mẫu nấm còn thừa hoặc chất nôn cho vào túi sạch mang theo để bác sĩ xác định độc tố.'
+          ],
+          dontList: [
+            'TUYỆT ĐỐI KHÔNG móc họng gây nôn nếu nạn nhân đã hôn mê, co giật hoặc lơ mơ.',
+            'TUYỆT ĐỐI KHÔNG chủ quan ở nhà khi thấy triệu chứng tạm giảm (nhiều nấm độc có giai đoạn "giả hồi phục" rồi suy gan, suy thận cấp).',
+            'TUYỆT ĐỐI KHÔNG cho uống rượu, nước mắm hay bài thuốc dân gian chưa kiểm chứng.',
+            'TUYỆT ĐỐI KHÔNG vứt bỏ mẫu nấm hoặc thức ăn còn thừa.'
+          ]
+        },
+        {
+          id: 'langon',
+          icon: '🌿',
+          shortTitle: '🌿 Lá ngón',
+          title: '3. Ngộ độc Lá ngón (Tối khẩn cấp)',
+          urgentNote: 'Độc tố lá ngón gây liệt cơ hô hấp và ngừng thở rất nhanh (15–30 phút). Chuyển cấp cứu ngay lập tức, từng phút đều quyết định tính mạng.',
+          doList: [
+            'Gọi ngay 115 / Trạm Y tế xã và tổ chức đưa đi cấp cứu ngay tức khắc, không trì hoãn.',
+            'Nếu vừa mới ăn và nạn nhân còn tỉnh táo hoàn toàn, chưa co giật: cho uống nhiều nước sạch ấm và gây nôn càng sớm càng tốt để tống lá ra ngoài.',
+            'Nới lỏng quần áo vùng cổ, ngực; đặt nằm nghiêng an toàn khi có dấu hiệu buồn nôn, tăng tiết đờm dãi hoặc lơ mơ.',
+            'Theo dõi sát nhịp thở từng phút: nếu nạn nhân ngừng thở, mất mạch phải ép tim ngoài lồng ngực và thổi ngạt liên tục trên đường chuyển viện.',
+            'Mang theo mẫu lá hoặc cành cây đã ăn để nhân viên y tế xác định chính xác.'
+          ],
+          dontList: [
+            'TUYỆT ĐỐI KHÔNG chờ đợi theo dõi tại nhà hay tự tìm thầy cúng, thuốc nam giải độc.',
+            'TUYỆT ĐỐI KHÔNG cố đổ nước hoặc móc họng gây nôn khi nạn nhân đã yếu liệt, sụp mi, nói khó, lơ mơ hoặc co giật (gây sặc nghẹt thở).',
+            'TUYỆT ĐỐI KHÔNG cho uống tiết canh, máu động vật, nước phân, rượu hoặc bài thuốc truyền miệng.',
+            'TUYỆT ĐỐI KHÔNG để nạn nhân nằm ngửa khi đang nôn ói hoặc sùi bọt mép.'
+          ]
+        },
+        {
+          id: 'injury',
+          icon: '🪓',
+          shortTitle: '🪓 Nương rẫy',
+          title: '4. Tai nạn lao động nương rẫy (Chảy máu nặng, Gãy xương)',
+          urgentNote: 'Ưu tiên số 1 là cầm máu trực tiếp, giữ thông thoáng đường thở và cố định ổ gãy trước khi di chuyển.',
+          doList: [
+            'Chảy máu nhiều: Dùng gạc sạch hoặc vải sạch gấp dày ép chặt trực tiếp lên vết thương liên tục 10–15 phút (nếu thấm máu, đặt thêm lớp vải mới đè lên trên).',
+            'Nâng cao vùng chi bị thương lên cao hơn tim (nếu không nghi ngờ gãy xương).',
+            'Nghi gãy xương: Dùng 2 thanh tre/gỗ thẳng lót vải mềm cố định chắc qua 2 khớp trên và dưới ổ gãy.',
+            'Giữ ấm cơ thể nạn nhân bằng áo khoác hoặc chăn mỏng để phòng sốc mất máu.',
+            'Chuyển ngay về Trạm Y tế xã để xử lý vết thương vô trùng và tiêm phòng uốn ván.'
+          ],
+          dontList: [
+            'TUYỆT ĐỐI KHÔNG rút dị vật lớn (dao, rựa, cành cây, mảnh kim loại) đang cắm sâu trong vết thương.',
+            'TUYỆT ĐỐI KHÔNG đắp thuốc lào, lá cây, bùn đất, tro bếp hay rắc bột kháng sinh trực tiếp vào vết thương hở.',
+            'TUYỆT ĐỐI KHÔNG tự ý kéo nắn xương gãy hoặc để nạn nhân đứng dậy đi lại.',
+            'TUYỆT ĐỐI KHÔNG rửa vết thương sâu bằng cồn đậm đặc hay dầu gió.'
+          ]
+        },
+        {
+          id: 'bee',
+          icon: '🐝',
+          shortTitle: '🐝 Ong rừng',
+          title: '5. Ong rừng cắn / Ong vò vẽ đốt (Phòng sốc phản vệ)',
+          urgentNote: 'Chuyển cấp cứu ngay nếu có dấu hiệu sốc phản vệ (khó thở, nổi mề đay, sưng môi/mắt, chóng mặt), bị đốt nhiều mũi hoặc đốt vùng đầu – mặt – cổ.',
+          doList: [
+            'Nhanh chóng đưa nạn nhân ra xa tổ ong; che mặt, cúi thấp người di chuyển nhanh tránh kích động đàn ong.',
+            'Nếu thấy ngòi ong còn găm trên da: gạt nhẹ theo chiều ngang bằng móng tay sạch hoặc cạnh thẻ cứng.',
+            'Rửa sạch vùng bị đốt bằng xà phòng và nước sạch, sau đó chườm lạnh (khăn mát hoặc đá bọc vải) 15–20 phút để giảm sưng đau.',
+            'Cho nạn nhân nằm nghỉ nơi thoáng mát, uống nhiều nước lọc (nếu tỉnh táo hoàn toàn).',
+            'Theo dõi sát trong 60 phút đầu; chuyển ngay đến cơ sở y tế nếu trẻ em bị đốt từ 3–5 mũi, người lớn từ 10 mũi trở lên hoặc có bất kỳ dấu hiệu khó thở, tiểu đỏ sẫm.'
+          ],
+          dontList: [
+            'TUYỆT ĐỐI KHÔNG dùng tay hay nhíp bóp nặn túi nọc ở ngòi ong (làm độc tố bơm sâu hơn vào cơ thể).',
+            'TUYỆT ĐỐI KHÔNG đắp vôi ăn trầu, nước tiểu, bùn đất, kem đánh răng hay lá cây lên vết đốt.',
+            'TUYỆT ĐỐI KHÔNG chạy loạn xạ, vung tay đập ong hoặc nhảy xuống ao hồ khi ong đang đuổi.',
+            'TUYỆT ĐỐI KHÔNG chủ quan nằm nhà khi có biểu hiện ngứa họng, khàn tiếng, tức ngực, nôn ói hoặc mệt lả.'
+          ]
+        },
+        {
+          id: 'disaster',
+          icon: '🌊',
+          shortTitle: '🌊 Sạt lở / Lũ quét',
+          title: '6. Thiên tai: Sạt lở đất, Lũ quét (Vùi lấp, Đuối nước)',
+          urgentNote: 'Đảm bảo an toàn khu vực cứu hộ trước (tránh sạt lở tiếp diễn, dây điện đứt). Ưu tiên khai thông đường thở và cấp cứu ngừng tim ngay tại chỗ.',
+          doList: [
+            'Đưa nạn nhân ra khỏi vùng sạt lở/nước xiết; nếu bị vùi lấp, ưu tiên giải phóng đất đá vùng đầu, mặt, cổ để khai thông đường thở trước tiên.',
+            'Nghi chấn thương cột sống/cổ (bị đất đá đè, va đập mạnh): cố định thẳng trục đầu – cổ – thân trên ván cứng khi di chuyển.',
+            'Nạn nhân đuối nước bất tỉnh, ngừng thở: đặt nằm ngửa trên mặt phẳng cứng, lập tức ép tim ngoài lồng ngực kết hợp thổi ngạt (CPR) liên tục và gọi 115.',
+            'Cởi bỏ quần áo ướt, lau khô người và ủ ấm bằng chăn khô/áo khô để chống hạ thân nhiệt.',
+            'Băng ép cầm máu vết thương hở và chuyển đến Trạm Y tế xã gần nhất.'
+          ],
+          dontList: [
+            'TUYỆT ĐỐI KHÔNG dốc ngược nạn nhân đuối nước lên vai để "xốc nước" (làm mất thời gian vàng cứu não và gây trào ngược vào phổi).',
+            'TUYỆT ĐỐI KHÔNG kéo giật mạnh, bẻ gập cổ hoặc vác cong lưng nạn nhân bị đất đá vùi lấp.',
+            'TUYỆT ĐỐI KHÔNG cho người bị hạ thân nhiệt nặng uống rượu để "làm ấm" hay chườm nước quá nóng trực tiếp lên da.',
+            'TUYỆT ĐỐI KHÔNG lội qua ngầm tràn, khe suối nước lũ dâng nhanh hoặc quay lại nhà lấy đồ khi taluy đang nứt lở.'
+          ]
+        },
+        {
+          id: 'pediatric',
+          icon: '👶',
+          shortTitle: '👶 Cấp cứu Nhi',
+          title: '7. Cấp cứu Nhi khoa (Co giật, Hóc dị vật, Tiêu chảy mất nước)',
+          urgentNote: 'Trẻ nhỏ diễn biến nặng rất nhanh. Đưa trẻ đi cấp cứu ngay nếu li bì, khó thở, thở rút lõm ngực, co giật trên 5 phút hoặc không uống được.',
+          doList: [
+            'Sốt cao co giật: Đặt trẻ nằm nghiêng an toàn nơi thoáng, nới lỏng quần áo, lau mát vùng nách/bẹn bằng khăn ấm; hết cơn mới hạ sốt (đặt hậu môn Paracetamol đúng liều theo cân nặng) và đưa đi khám.',
+            'Hóc dị vật (trẻ dưới 1 tuổi, không ho/khóc được): Đặt trẻ nằm sấp trên cẳng tay, đầu thấp hơn thân, vỗ 5 cái giữa hai xương bả vai rồi lật ngửa ấn ngực 5 cái luân phiên cho đến khi dị vật bật ra.',
+            'Hóc dị vật (trẻ trên 1 tuổi còn tỉnh): Đứng hoặc quỳ sau lưng trẻ, thực hiện ép bụng hướng từ dưới lên trên (nghiệm pháp Heimlich).',
+            'Tiêu chảy / Nôn ói: Pha Oresol đúng tỷ lệ hướng dẫn trên gói, cho trẻ uống từng thìa nhỏ liên tục và tiếp tục cho bú mẹ.',
+            'Đếm nhịp thở, theo dõi ý thức và đưa trẻ đến Trạm Y tế ngay khi có dấu hiệu cảnh báo nặng.'
+          ],
+          dontList: [
+            'TUYỆT ĐỐI KHÔNG dùng tay móc họng trẻ khi đang co giật hoặc khi không nhìn thấy rõ dị vật (dễ đẩy dị vật chui sâu hơn gây tắc thở).',
+            'TUYỆT ĐỐI KHÔNG cạy miệng, nhét đũa/thìa/khăn vào miệng trẻ đang co giật và không ghì chặt tay chân trẻ.',
+            'TUYỆT ĐỐI KHÔNG vắt chanh vào miệng, nhỏ dầu gió, chườm đá lạnh hay lau cồn để hạ sốt cho trẻ.',
+            'TUYỆT ĐỐI KHÔNG tự ý cho trẻ uống thuốc cầm tiêu chảy, kháng sinh không kê đơn hoặc pha Oresol quá đặc/chia đôi gói pha ước chừng.'
+          ]
+        }
+      ];
+
+      /* =====================================================================
+         4. DỮ LIỆU MẪU THỰC TẾ ĐỊA BÀN VÙNG CAO ĐÀ NẴNG – QUẢNG NAM
+         ===================================================================== */
+      const DB_KEY = 'tram_yte_so_vung_cao_dnqn_v1';
+
+      function createInitialDB() {
+        return {
+          citizens: [
+            {
+              id: 'BN001',
+              qrCode: 'TYT-DNQN-0001',
+              name: 'Hồ Văn A',
+              birthYear: 1954,
+              gender: 'Nam',
+              village: 'Thôn A Rớc',
+              cccd: '049054001234',
+              phone: '0905123412',
+              priorities: ['Người cao tuổi', 'Tăng huyết áp'],
+              epiHistory: 'Tiền sử tăng huyết áp 6 năm, hay quên uống thuốc khi lên rẫy xa.',
+              redAcknowledged: false,
+              vitalsHistory: [
+                { date: '2026-10-12 08:30', sys: 142, dia: 88, hr: 78, temp: 36.7, spo2: 97, glucose: 5.8, bmi: 22.1, level: 'yellow', enteredBy: 'Cán bộ Y tế xã' },
+                { date: '2026-11-02 09:00', sys: 158, dia: 96, hr: 84, temp: 36.8, spo2: 96, glucose: 6.2, bmi: 22.3, level: 'orange', enteredBy: 'SV. Nguyễn Minh Tuấn' },
+                { date: '2026-11-25 07:45', sys: 184, dia: 112, hr: 102, temp: 37.0, spo2: 95, glucose: 6.5, bmi: 22.4, level: 'red', enteredBy: 'Hồ Văn A' }
+              ],
+              meds: [
+                { id: 'M1', name: 'Amlodipin 5mg (Hạ áp)', schedule: '07:00 sáng mỗi ngày', takenToday: false, lastTaken: '2026-11-26' },
+                { id: 'M2', name: 'Aspirin 81mg (Theo chỉ định)', schedule: '12:30 sau ăn trưa', takenToday: true, lastTaken: '2026-11-27' }
+              ],
+              reminders: [
+                { title: 'Đo huyết áp sáng – chiều tại nhà', due: 'Hằng ngày (07:00 & 19:00)' },
+                { title: 'Tái khám lĩnh thuốc định kỳ tại Trạm Y tế xã', due: '05/12/2026' }
+              ],
+              screenings: [
+                { date: '2026-11-20', selected: [], risk: 'Thấp', note: 'Không có triệu chứng bệnh truyền nhiễm.' }
+              ]
+            },
+            {
+              id: 'BN002',
+              qrCode: 'TYT-DNQN-0002',
+              name: 'Bhnướch Thị B',
+              birthYear: 1997,
+              gender: 'Nữ',
+              village: 'Thôn Kinonh',
+              cccd: '049197004561',
+              phone: '0914887623',
+              priorities: ['Phụ nữ mang thai'],
+              epiHistory: 'Thai kỳ tuần 28, tiền sử thiếu máu nhẹ, khám thai tại trạm định kỳ.',
+              redAcknowledged: true,
+              vitalsHistory: [
+                { date: '2026-10-18 09:15', sys: 118, dia: 76, hr: 86, temp: 36.8, spo2: 98, glucose: 5.2, bmi: 23.4, level: 'green', enteredBy: 'Cán bộ Y tế xã' },
+                { date: '2026-11-24 08:20', sys: 146, dia: 92, hr: 94, temp: 37.1, spo2: 97, glucose: 7.4, bmi: 24.5, level: 'yellow', enteredBy: 'Bhnướch Thị B' }
+              ],
+              meds: [
+                { id: 'M3', name: 'Viên sắt + Acid Folic', schedule: '08:00 sau ăn sáng', takenToday: true, lastTaken: '2026-11-27' },
+                { id: 'M4', name: 'Canxi bầu 500mg', schedule: '13:00 sau ăn trưa', takenToday: false, lastTaken: '2026-11-26' }
+              ],
+              reminders: [
+                { title: 'Đo huyết áp và kiểm tra phù chân', due: 'Cách ngày (Thứ 2-4-6)' },
+                { title: 'Siêu âm & khám thai tuần 30', due: '10/12/2026' }
+              ],
+              screenings: []
+            },
+            {
+              id: 'BN003',
+              qrCode: 'TYT-DNQN-0003',
+              name: 'Alăng Văn C',
+              birthYear: 1966,
+              gender: 'Nam',
+              village: 'Thôn Pà Ong',
+              cccd: '049066007892',
+              phone: '0935442198',
+              priorities: ['Đái tháo đường', 'Tăng huyết áp'],
+              epiHistory: 'Đái tháo đường tuýp 2 phát hiện năm 2023, thường xuyên đi rừng xa nhà.',
+              redAcknowledged: true,
+              vitalsHistory: [
+                { date: '2026-10-10 07:30', sys: 138, dia: 86, hr: 80, temp: 36.6, spo2: 97, glucose: 8.4, bmi: 25.8, level: 'yellow', enteredBy: 'Cán bộ Y tế xã' },
+                { date: '2026-11-12 07:40', sys: 152, dia: 95, hr: 88, temp: 36.9, spo2: 96, glucose: 12.6, bmi: 26.1, level: 'orange', enteredBy: 'SV. Nguyễn Minh Tuấn' }
+              ],
+              meds: [
+                { id: 'M5', name: 'Metformin 850mg', schedule: '07:30 sáng & 18:30 tối', takenToday: false, lastTaken: '2026-11-26' }
+              ],
+              reminders: [
+                { title: 'Đo đường huyết lúc đói', due: 'Mỗi sáng Chủ nhật' },
+                { title: 'Tái khám kiểm tra HbA1c', due: '15/12/2026' }
+              ],
+              screenings: [
+                { date: '2026-11-22', selected: ['Sốt rét'], risk: 'Cao', note: 'Mới đi rừng về, có cơn rét run nhẹ ban đêm.' }
+              ]
+            },
+            {
+              id: 'BN004',
+              qrCode: 'TYT-DNQN-0004',
+              name: 'Zơ Râm Thị D',
+              birthYear: 1950,
+              gender: 'Nữ',
+              village: 'Thôn Giằng',
+              cccd: '049150002349',
+              phone: '0982334510',
+              priorities: ['Người cao tuổi', 'Bệnh hô hấp mạn tính'],
+              epiHistory: 'Viêm phế quản mạn tính, nhà gần khe suối ẩm thấp mùa mưa.',
+              redAcknowledged: false,
+              vitalsHistory: [
+                { date: '2026-10-20 10:00', sys: 132, dia: 82, hr: 88, temp: 37.2, spo2: 94, glucose: 5.5, bmi: 18.8, level: 'yellow', enteredBy: 'Cán bộ Y tế xã' },
+                { date: '2026-11-26 16:15', sys: 136, dia: 85, hr: 116, temp: 38.9, spo2: 88, glucose: 5.9, bmi: 18.4, level: 'red', enteredBy: 'SV. Lê Thị Mai' }
+              ],
+              meds: [
+                { id: 'M6', name: 'Thuốc xịt giãn phế quản', schedule: 'Khi khó thở / theo đơn', takenToday: true, lastTaken: '2026-11-27' }
+              ],
+              reminders: [
+                { title: 'Đo SpO2 buổi tối', due: 'Hằng ngày' }
+              ],
+              screenings: [
+                { date: '2026-11-26', selected: ['Viêm phổi / Cúm mùa'], risk: 'Cao', note: 'Ho khạc đờm, sốt cao 38.9°C, khó thở nhẹ.' }
+              ]
+            },
+            {
+              id: 'BN005',
+              qrCode: 'TYT-DNQN-0005',
+              name: 'Blúp Văn E',
+              birthYear: 1982,
+              gender: 'Nam',
+              village: 'Thôn Tà Lang',
+              cccd: '049082009912',
+              phone: '0905771209',
+              priorities: ['Tăng huyết áp'],
+              epiHistory: 'Làm nương rẫy, mới kiểm tra sức khỏe trong đợt khám lưu động tại thôn.',
+              redAcknowledged: true,
+              vitalsHistory: [
+                { date: '2026-11-18 14:20', sys: 124, dia: 78, hr: 74, temp: 36.6, spo2: 98, glucose: 5.3, bmi: 21.8, level: 'green', enteredBy: 'SV. Nguyễn Minh Tuấn' }
+              ],
+              meds: [],
+              reminders: [
+                { title: 'Đo huyết áp kiểm tra định kỳ', due: '01/12/2026' }
+              ],
+              screenings: []
+            },
+            {
+              id: 'BN006',
+              qrCode: 'TYT-DNQN-0006',
+              name: 'Hồ Văn Bé (Cháu ông Hồ Văn A)',
+              birthYear: 2022,
+              gender: 'Nam',
+              village: 'Thôn A Rớc',
+              cccd: 'Chưa cấp (Trẻ em)',
+              phone: '0905123412',
+              priorities: ['Trẻ em dưới 6 tuổi'],
+              epiHistory: 'Tiêm chủng đầy đủ, theo dõi dinh dưỡng & bệnh hô hấp mùa mưa.',
+              redAcknowledged: true,
+              vitalsHistory: [
+                { date: '2026-11-21 09:00', sys: 96, dia: 62, hr: 108, temp: 37.8, spo2: 96, glucose: 4.9, bmi: 16.0, level: 'yellow', enteredBy: 'Cán bộ Y tế xã' }
+              ],
+              meds: [
+                { id: 'M7', name: 'Oresol bù nước (nếu sốt)', schedule: 'Uống từng ngụm nhỏ', takenToday: false, lastTaken: '2026-11-21' }
+              ],
+              reminders: [
+                { title: 'Cân đo dinh dưỡng & uống Vitamin A', due: '01/12/2026' }
+              ],
+              screenings: [
+                { date: '2026-11-21', selected: ['Viêm phổi / Cúm mùa'], risk: 'Trung bình', note: 'Sổ mũi, sốt nhẹ 37.8°C.' }
+              ]
+            },
+            {
+              id: 'BN007',
+              qrCode: 'TYT-DNQN-0007',
+              name: 'Cơ Lâu Thị G',
+              birthYear: 1961,
+              gender: 'Nữ',
+              village: 'Thôn Kinonh',
+              cccd: '049161005487',
+              phone: '0976112345',
+              priorities: ['Người cao tuổi', 'Đái tháo đường'],
+              epiHistory: 'Sống một mình, được cán bộ y tế thôn bản hỗ trợ đo chỉ số mỗi tuần.',
+              redAcknowledged: true,
+              vitalsHistory: [
+                { date: '2026-11-15 08:50', sys: 162, dia: 98, hr: 86, temp: 36.7, spo2: 96, glucose: 11.4, bmi: 24.8, level: 'orange', enteredBy: 'SV. Nguyễn Minh Tuấn' }
+              ],
+              meds: [
+                { id: 'M8', name: 'Gliclazide 30mg', schedule: '07:00 trước ăn sáng', takenToday: true, lastTaken: '2026-11-27' }
+              ],
+              reminders: [
+                { title: 'Y tế thôn bản ghé đo đường huyết', due: '29/11/2026' }
+              ],
+              screenings: []
+            },
+            {
+              id: 'BN008',
+              qrCode: 'TYT-DNQN-0008',
+              name: 'Pơ Loong Văn H',
+              birthYear: 1990,
+              gender: 'Nam',
+              village: 'Thôn A Rớc',
+              cccd: '049090006621',
+              phone: '0905663218',
+              priorities: [],
+              epiHistory: 'Khỏe mạnh, vừa tham gia phát quang bụi rậm phòng sốt xuất huyết.',
+              redAcknowledged: true,
+              vitalsHistory: [
+                { date: '2026-11-23 15:00', sys: 120, dia: 76, hr: 72, temp: 36.5, spo2: 99, glucose: 5.1, bmi: 22.0, level: 'green', enteredBy: 'Cán bộ Y tế xã' }
+              ],
+              meds: [],
+              reminders: [],
+              screenings: []
+            }
+          ],
+          outbreaks: [
+            { id: 'OD01', date: '2026-11-24', village: 'Thôn A Rớc', disease: 'Sốt xuất huyết', cases: 4, status: 'Đang khoanh vùng', note: 'Phát hiện 4 ca sốt cao tại cụm dân cư gần suối, đã phun hóa chất đợt 1.' },
+            { id: 'OD02', date: '2026-11-22', village: 'Thôn Pà Ong', disease: 'Sốt rét', cases: 2, status: 'Đang theo dõi', note: '2 lao động đi rừng về có cơn rét run, đã lấy lam máu test nhanh.' },
+            { id: 'OD03', date: '2026-11-25', village: 'Thôn Giằng', disease: 'Viêm phổi / Cúm mùa', cases: 7, status: 'Đang theo dõi', note: 'Tăng nhẹ ca cúm mùa ở trẻ em và người cao tuổi do thời tiết trở lạnh.' },
+            { id: 'OD04', date: '2026-11-19', village: 'Thôn Kinonh', disease: 'Tiêu hóa do nguồn nước', cases: 5, status: 'Đã kiểm soát', note: 'Sau mưa lớn nguồn nước khe bị đục; đã cấp Cloramin B khử khuẩn.' },
+            { id: 'OD05', date: '2026-11-15', village: 'Thôn Tà Lang', disease: 'Ký sinh trùng / Ngoài da', cases: 3, status: 'Đã kiểm soát', note: 'Đã cấp thuốc bôi ngoài da và hướng dẫn vệ sinh nguồn nước.' }
+          ],
+          telemedicine: [
+            {
+              id: 'HC001',
+              date: '2026-11-26 16:40',
+              citizenId: 'BN004',
+              citizenName: 'Zơ Râm Thị D',
+              village: 'Thôn Giằng',
+              vitalsSnap: 'HA: 136/85 • NT: 116 • Nhiệt độ: 38.9°C • SpO2: 88% • ĐH: 5.9',
+              symptoms: 'Bệnh nhân 76 tuổi, tiền sử viêm phế quản mạn. Khó thở tăng dần từ sáng, sốt cao 38.9°C, SpO2 tụt 88%, nghe phổi có ran ẩm hai đáy.',
+              imageData: '',
+              specialistNote: 'BS.CKII Lê Minh (TTYT Huyện): Nghi viêm phổi nặng suy hô hấp cấp trên nền bệnh phổi mạn. Cho thở oxy ngay tại trạm, truyền dịch duy trì và CHUYỂN TUYẾN NGAY lên TTYT Huyện.',
+              decision: 'Chuyển tuyến ngay'
+            },
+            {
+              id: 'HC002',
+              date: '2026-11-25 09:10',
+              citizenId: 'BN001',
+              citizenName: 'Hồ Văn A',
+              village: 'Thôn A Rớc',
+              vitalsSnap: 'HA: 184/112 • NT: 102 • Nhiệt độ: 37.0°C • SpO2: 95% • ĐH: 6.5',
+              symptoms: 'Bỏ uống thuốc huyết áp 4 ngày do đi rẫy. Sáng nay đo HA tăng vọt 184/112 mmHg, đau đầu vùng chẩm, chưa yếu liệt tay chân.',
+              imageData: '',
+              specialistNote: 'BS. Nguyễn Lan (BV ĐK Khu vực): Theo dõi cơn tăng huyết áp khẩn trương. Cho nghỉ ngơi yên tĩnh, dùng thuốc hạ áp đường uống theo phác đồ trạm, đo lại sau 30 phút. Nếu không hạ <160/100 hoặc có dấu hiệu thần kinh khu trú thì chuyển tuyến.',
+              decision: 'Tiếp tục theo dõi tại xã'
+            }
+          ],
+          registeredAccounts: [],
+          syncQueue: [],
+          // Thống kê tổng hợp Pilot thực địa (gồm 66 hồ sơ trước đó + hồ sơ động trong hệ thống)
+          pilotBaselineDigitized: 66,
+          pilotTotalUpdatesBase: 184
+        };
+      }
+
+      /* =====================================================================
+         5. TRẠNG THÁI ỨNG DỤNG & QUẢN LÝ LOCALSTORAGE / OFFLINE-FIRST
+         ===================================================================== */
+      const state = {
+        db: loadDB(),
+        lang: 'vi',
+        view: 'landing', // 'landing' | 'first-aid-public' | 'login-citizen' | 'login-staff' | 'citizen' | 'staff'
+        authMode: 'login', // 'login' | 'register' ngay bên trong từng cổng đăng nhập
+        currentUser: null,
+        activeCitizenId: null, // dành cho Người dân chọn bản thân hoặc thành viên gia đình
+        citizenTab: 'profile',
+        staffTab: 'triage',
+        lastRegisteredAccount: null,
+        isSimulatedOffline: false,
+        realOnline: typeof navigator !== 'undefined' ? navigator.onLine : true,
+        toast: null,
+        // Bộ lọc trong Dashboard Cán bộ Y tế
+        staffFilterRisk: 'all',
+        staffFilterVillage: 'all',
+        staffFilterPriority: 'all',
+        staffFilterQuery: '',
+        staffShowAssistedForm: false,
+        // Chọn bệnh nhân cho Phiếu chuyển tuyến
+        referralCitizenId: 'BN004',
+        // Kết quả vừa lưu (để hiện ngay khung phản hồi tức thì)
+        lastVitalsResult: null,
+        lastScreeningResult: null,
+        teleImageData: '',
+        firstAidFilter: 'all'
+      };
+
+      function loadDB() {
+        try {
+          const raw = localStorage.getItem(DB_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.citizens)) {
+              if (!Array.isArray(parsed.registeredAccounts)) parsed.registeredAccounts = [];
+              if (!Array.isArray(parsed.syncQueue)) parsed.syncQueue = [];
+              return parsed;
+            }
+          }
+        } catch (err) {
+          console.error('Lỗi đọc localStorage:', err);
+        }
+        const seed = createInitialDB();
+        saveDB(seed);
+        return seed;
+      }
+
+      function getAllAccounts() {
+        const reg = (state.db && Array.isArray(state.db.registeredAccounts)) ? state.db.registeredAccounts : [];
+        return AUTH_ACCOUNTS.concat(reg);
+      }
+
+      function saveDB(dbObj) {
+        try {
+          localStorage.setItem(DB_KEY, JSON.stringify(dbObj || state.db));
+        } catch (err) {
+          console.error('Lỗi lưu localStorage:', err);
+          showToast('Cảnh báo: Bộ nhớ cục bộ trình duyệt đầy, vui lòng xóa bớt ảnh lớn.', 'red');
+        }
+      }
+
+      function isEffectivelyOffline() {
+        return state.isSimulatedOffline || !state.realOnline;
+      }
+
+      function recordSyncOperation(summary) {
+        if (isEffectivelyOffline()) {
+          state.db.syncQueue.push({
+            id: 'SQ' + Date.now(),
+            time: formatNow(),
+            actor: state.currentUser ? state.currentUser.name : 'Hệ thống',
+            summary: summary
+          });
+        }
+        saveDB();
+      }
+
+      /* =====================================================================
+         6. TIỆN ÍCH CHUNG: ESCAPE HTML, THỜI GIAN, CHE DẤU DỮ LIỆU
+         ===================================================================== */
+      function esc(str) {
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, '&' + 'amp;')
+    .replace(/</g, '&' + 'lt;')
+    .replace(/>/g, '&' + 'gt;')
+    .replace(/"/g, '&' + 'quot;')
+    .replace(/'/g, '&' + '#39;');
+}
+
+      function t(key) {
+        return (I18N[state.lang] && I18N[state.lang][key]) || I18N.vi[key] || key;
+      }
+
+      function formatNow() {
+        const d = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+
+      /* Biểu tượng SVG phẳng cho 6 nhóm sàng lọc bệnh đặc thù vùng cao */
+      function getScreeningIconSVG(id) {
+        const icons = {
+          dengue: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B91C1C" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 5v4M12 15v4M5 12h4M15 12h4M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/></svg>`,
+          malaria: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#9A3412" stroke-width="2" aria-hidden="true"><path d="M14 14.76V3.5a2 2 0 0 0-4 0v11.26a4 4 0 1 0 4 0z"/><line x1="12" y1="9" x2="12" y2="17"/></svg>`,
+          pneumonia: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0D47A1" stroke-width="2" aria-hidden="true"><path d="M12 3v9"/><path d="M12 10c-2-2-6-1-7 4-1 4 1 7 4 7 2 0 3-2 3-5"/><path d="M12 10c2-2 6-1 7 4 1 4-1 7-4 7-2 0-3-2-3-5"/></svg>`,
+          digestive: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B5D3B" stroke-width="2" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/><path d="M9.5 14.5c1 1 4 1 5 0"/></svg>`,
+          skin: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><circle cx="9" cy="9" r="1.5" fill="#92400E"/><circle cx="15" cy="11" r="1.5" fill="#92400E"/><circle cx="10" cy="15" r="1.5" fill="#92400E"/></svg>`,
+          nutrition: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B5D3B" stroke-width="2" aria-hidden="true"><circle cx="12" cy="7" r="3.5"/><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>`
+        };
+        return `<span class="svg-icon-inline">${icons[id] || icons.pneumonia}</span>`;
+      }
+
+      /* Hình minh họa SVG phẳng cho 7 tình huống Sơ cứu khẩn cấp vùng cao (100% Offline) */
+      function getFirstAidIllusSVG(id) {
+        const illus = {
+          snake: `
+            <svg width="52" height="52" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M12 46 C12 34, 28 34, 28 24 C28 16, 44 16, 46 26 C48 34, 38 40, 52 44" stroke="#B91C1C" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="51" cy="43" r="4" fill="#B91C1C"/>
+              <path d="M55 43 L60 41 M55 43 L60 45" stroke="#111827" stroke-width="2"/>
+              <rect x="8" y="50" width="48" height="6" fill="#0B5D3B"/>
+              <line x1="20" y1="50" x2="20" y2="56" stroke="#FFFFFF" stroke-width="2"/>
+              <line x1="44" y1="50" x2="44" y2="56" stroke="#FFFFFF" stroke-width="2"/>
+            </svg>`,
+          mushroom: `
+            <svg width="52" height="52" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M12 30 C12 16, 52 16, 52 30 Z" fill="#FEE2E2" stroke="#B91C1C" stroke-width="3"/>
+              <circle cx="24" cy="24" r="3" fill="#B91C1C"/>
+              <circle cx="38" cy="22" r="2.5" fill="#B91C1C"/>
+              <rect x="26" y="30" width="12" height="20" fill="#FFFFFF" stroke="#111827" stroke-width="3"/>
+              <line x1="14" y1="14" x2="50" y2="50" stroke="#B91C1C" stroke-width="3"/>
+            </svg>`,
+          langon: `
+            <svg width="52" height="52" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M14 50 C14 24, 30 12, 52 12 C52 34, 40 50, 14 50 Z" fill="#E6F4EE" stroke="#0B5D3B" stroke-width="3"/>
+              <path d="M14 50 L46 18" stroke="#0B5D3B" stroke-width="2.5"/>
+              <circle cx="46" cy="46" r="11" fill="#B91C1C" stroke="#111827" stroke-width="2"/>
+              <path d="M42 42 L50 50 M50 42 L42 50" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>`,
+          injury: `
+            <svg width="52" height="52" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect x="10" y="14" width="44" height="36" rx="3" fill="#FFFFFF" stroke="#111827" stroke-width="3"/>
+              <rect x="28" y="21" width="8" height="22" fill="#B91C1C"/>
+              <rect x="21" y="28" width="22" height="8" fill="#B91C1C"/>
+              <path d="M22 14 V10 H42 V14" stroke="#111827" stroke-width="3"/>
+            </svg>`,
+          bee: `
+            <svg width="52" height="52" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <ellipse cx="26" cy="20" rx="9" ry="6" fill="#E8F0FE" stroke="#0D47A1" stroke-width="2"/>
+              <ellipse cx="38" cy="20" rx="9" ry="6" fill="#E8F0FE" stroke="#0D47A1" stroke-width="2"/>
+              <ellipse cx="32" cy="36" rx="16" ry="11" fill="#FEF3C7" stroke="#111827" stroke-width="3"/>
+              <line x1="25" y1="26" x2="25" y2="46" stroke="#111827" stroke-width="4"/>
+              <line x1="34" y1="25" x2="34" y2="47" stroke="#111827" stroke-width="4"/>
+              <path d="M48 36 L56 36" stroke="#B91C1C" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>`,
+          disaster: `
+            <svg width="52" height="52" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M8 42 L26 14 L38 30 L48 22 L56 42 Z" fill="#FFEDD5" stroke="#9A3412" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="42" cy="36" r="3" fill="#9A3412"/>
+              <circle cx="34" cy="39" r="2.5" fill="#9A3412"/>
+              <path d="M6 48 Q16 42, 26 48 T46 48 T58 48" stroke="#0D47A1" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M6 55 Q16 49, 26 55 T46 55 T58 55" stroke="#0D47A1" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </svg>`,
+          pediatric: `
+            <svg width="52" height="52" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <circle cx="24" cy="22" r="9" fill="#E6F4EE" stroke="#111827" stroke-width="3"/>
+              <path d="M11 48 C11 37, 37 37, 37 48" fill="#E6F4EE" stroke="#111827" stroke-width="3"/>
+              <rect x="44" y="18" width="6" height="20" fill="#B91C1C"/>
+              <rect x="37" y="25" width="20" height="6" fill="#B91C1C"/>
+            </svg>`
+        };
+        return `<div class="aid-illus-box">${illus[id] || illus.injury}</div>`;
+      }
+
+      function showToast(msg, tone) {
+        state.toast = { msg: msg, tone: tone || 'info' };
+        renderToast();
+      }
+
+      function clearToast() {
+        state.toast = null;
+        renderToast();
+      }
+
+      /* =====================================================================
+         7. THUẬT TOÁN PHÂN TẦNG CẢNH BÁO 6 CHỈ SỐ CHUẨN BỘ Y TẾ (VÀNG–CAM–ĐỎ)
+         ===================================================================== */
+      function evaluateVitals(v) {
+        const redReasons = [];
+        const orangeReasons = [];
+        const yellowReasons = [];
+
+        // 1. Huyết áp (mmHg)
+        if (v.sys >= 180 || v.dia >= 120) redReasons.push(`Huyết áp tăng kịch phát (${v.sys}/${v.dia} mmHg)`);
+        else if (v.sys < 85 || v.dia < 55) redReasons.push(`Tụt huyết áp nặng (${v.sys}/${v.dia} mmHg)`);
+        else if (v.sys >= 160 || v.dia >= 100) orangeReasons.push(`Tăng huyết áp độ 2 (${v.sys}/${v.dia} mmHg)`);
+        else if (v.sys < 90) orangeReasons.push(`Huyết áp thấp (${v.sys}/${v.dia} mmHg)`);
+        else if (v.sys >= 140 || v.dia >= 90) yellowReasons.push(`Huyết áp hơi cao (${v.sys}/${v.dia} mmHg)`);
+
+        // 2. Nhịp tim (lần/phút)
+        if (v.hr >= 130 || v.hr < 45) redReasons.push(`Nhịp tim bất thường nặng (${v.hr} lần/phút)`);
+        else if (v.hr >= 110 || v.hr < 50) orangeReasons.push(`Nhịp tim lệch ngưỡng cao (${v.hr} lần/phút)`);
+        else if (v.hr >= 100 || v.hr < 55) yellowReasons.push(`Nhịp tim cần theo dõi (${v.hr} lần/phút)`);
+
+        // 3. Nhiệt độ (°C)
+        if (v.temp >= 39.5 || v.temp < 35.0) redReasons.push(`Sốt rất cao hoặc hạ thân nhiệt (${v.temp}°C)`);
+        else if (v.temp >= 38.5) orangeReasons.push(`Sốt cao (${v.temp}°C)`);
+        else if (v.temp >= 37.6) yellowReasons.push(`Sốt nhẹ (${v.temp}°C)`);
+
+        // 4. SpO2 (%)
+        if (v.spo2 < 90) redReasons.push(`Thiếu oxy máu nặng (SpO2 ${v.spo2}%)`);
+        else if (v.spo2 < 94) orangeReasons.push(`Giảm oxy máu (SpO2 ${v.spo2}%)`);
+        else if (v.spo2 < 95) yellowReasons.push(`SpO2 ở ranh giới thấp (${v.spo2}%)`);
+
+        // 5. Đường huyết (mmol/L)
+        if (v.glucose >= 16.7 || v.glucose < 3.5) redReasons.push(`Đường huyết nguy kịch (${v.glucose} mmol/L)`);
+        else if (v.glucose >= 11.1 || v.glucose < 4.0) orangeReasons.push(`Đường huyết nguy cơ cao (${v.glucose} mmol/L)`);
+        else if (v.glucose >= 7.0 || v.glucose < 4.4) yellowReasons.push(`Đường huyết hơi lệch ngưỡng (${v.glucose} mmol/L)`);
+
+        // 6. BMI
+        if (v.bmi >= 30 || v.bmi < 16.5) orangeReasons.push(`BMI cảnh báo dinh dưỡng nặng (${v.bmi})`);
+        else if (v.bmi >= 25 || v.bmi < 18.5) yellowReasons.push(`BMI cần điều chỉnh chế độ ăn (${v.bmi})`);
+
+        if (redReasons.length > 0) {
+          return {
+            level: 'red',
+            label: 'MỨC ĐỎ – CẢNH BÁO KHẨN CẤP',
+            shortLabel: 'ĐỎ – Khẩn cấp',
+            reasons: redReasons.concat(orangeReasons),
+            advice: 'Bật cờ đỏ lên Trạm Y tế xã! Cho người bệnh nghỉ ngơi yên tĩnh, theo dõi ý thức – nhịp thở, KHÔNG tự ý dùng thêm thuốc lạ. Liên hệ ngay Trạm Y tế xã hoặc gọi 115 để kích hoạt hội chẩn tuyến trên / chuyển tuyến ngay lập tức.'
+          };
+        }
+        if (orangeReasons.length > 0) {
+          return {
+            level: 'orange',
+            label: 'MỨC CAM – NGUY CƠ CAO',
+            shortLabel: 'CAM – Nguy cơ cao',
+            reasons: orangeReasons.concat(yellowReasons),
+            advice: 'Đã đẩy thông báo ưu tiên lên Dashboard Trạm Y tế xã để Y tế thôn bản liên hệ kiểm tra trực tiếp. Uống đủ nước, nghỉ ngơi, đo lại sau 30–60 phút và đến Trạm Y tế khám trong ngày.'
+          };
+        }
+        if (yellowReasons.length > 0) {
+          return {
+            level: 'yellow',
+            label: 'MỨC VÀNG – CẦN THEO DÕI',
+            shortLabel: 'VÀNG – Theo dõi',
+            reasons: yellowReasons,
+            advice: 'Chỉ số hơi lệch ngưỡng chuẩn. Duy trì uống thuốc đúng giờ, giảm mặn/đường, nghỉ ngơi hợp lý và hẹn đo lại vào sáng ngày mai.'
+          };
+        }
+        return {
+          level: 'green',
+          label: 'MỨC XANH – ỔN ĐỊNH',
+          shortLabel: 'XANH – Ổn định',
+          reasons: ['Cả 6 chỉ số sinh tồn đều nằm trong ngưỡng an toàn của Bộ Y tế.'],
+          advice: 'Tiếp tục duy trì sinh hoạt điều độ, uống thuốc đúng lịch (nếu có) và đo định kỳ hằng tuần.'
+        };
+      }
+
+      function getLatestVital(citizen) {
+        if (!citizen || !citizen.vitalsHistory || citizen.vitalsHistory.length === 0) return null;
+        return citizen.vitalsHistory[citizen.vitalsHistory.length - 1];
+      }
+
+      function getRiskLevel(citizen) {
+        const lv = getLatestVital(citizen);
+        return lv ? lv.level : 'green';
+      }
+
+      function renderRiskBadge(level) {
+        const map = {
+          red: ['badge-red', 'ĐỎ – Khẩn cấp'],
+          orange: ['badge-orange', 'CAM – Nguy cơ cao'],
+          yellow: ['badge-yellow', 'VÀNG – Theo dõi'],
+          green: ['badge-green', 'XANH – Ổn định']
+        };
+        const item = map[level] || map.green;
+        return `<span class="badge ${item[0]}">${item[1]}</span>`;
+      }
+
+      /* =====================================================================
+         8. TỰ SINH MÃ QR BẰNG SVG THUẦN (CHẠY 100% OFFLINE)
+         Ma trận 25x25 chuẩn có 3 khối định vị 7x7, timing pattern, alignment
+         và dữ liệu mã hóa xác định theo mã định danh hồ sơ sức khỏe
+         ===================================================================== */
+      function renderQRCodeSVG(codeText, pixelSize) {
+        const size = 25;
+        const px = pixelSize || 160;
+        const grid = Array.from({ length: size }, () => Array(size).fill(0));
+        const reserved = Array.from({ length: size }, () => Array(size).fill(false));
+
+        function drawFinder(r0, c0) {
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+              const rr = r0 + r, cc = c0 + c;
+              if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+              reserved[rr][cc] = true;
+              const inOuter = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+              const isBorder = r === 0 || r === 6 || c === 0 || c === 6;
+              const isCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              grid[rr][cc] = (inOuter && (isBorder || isCenter)) ? 1 : 0;
+            }
+          }
+        }
+
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        // Timing patterns
+        for (let i = 8; i < size - 8; i++) {
+          reserved[6][i] = true;
+          grid[6][i] = i % 2 === 0 ? 1 : 0;
+          reserved[i][6] = true;
+          grid[i][6] = i % 2 === 0 ? 1 : 0;
+        }
+
+        // Alignment pattern (5x5 tại 18,18)
+        for (let r = 16; r <= 20; r++) {
+          for (let c = 16; c <= 20; c++) {
+            reserved[r][c] = true;
+            const dr = Math.abs(r - 18), dc = Math.abs(c - 18);
+            grid[r][c] = (dr === 2 || dc === 2 || (dr === 0 && dc === 0)) ? 1 : 0;
+          }
+        }
+
+        // Chuyển chuỗi mã bệnh nhân thành dòng bit xác định có kiểm tra băm
+        let hash = 2166136261;
+        const payload = String(codeText || 'TYT-DNQN');
+        const bits = [];
+        for (let i = 0; i < payload.length; i++) {
+          const ch = payload.charCodeAt(i);
+          hash ^= ch;
+          hash = Math.imul(hash, 16777619);
+          for (let b = 7; b >= 0; b--) {
+            bits.push((ch >> b) & 1);
+          }
+        }
+        // Mở rộng dòng bit xác định phủ kín vùng dữ liệu
+        let seed = (hash >>> 0) || 123456789;
+        let bitIdx = 0;
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (!reserved[r][c]) {
+              seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+              const dataBit = bits[bitIdx % bits.length];
+              const maskBit = ((r + c) % 2 === 0) ? 1 : 0;
+              grid[r][c] = (dataBit ^ ((seed >> 24) & 1) ^ maskBit) & 1;
+              bitIdx++;
+            }
+          }
+        }
+
+        const quiet = 2;
+        const totalModules = size + quiet * 2;
+        let rects = `<rect width="${totalModules}" height="${totalModules}" fill="#FFFFFF"/>`;
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (grid[r][c] === 1) {
+              rects += `<rect x="${c + quiet}" y="${r + quiet}" width="1" height="1" fill="#111111"/>`;
+            }
+          }
+        }
+
+        return `
+          <div class="qr-box">
+            <svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 ${totalModules} ${totalModules}" shape-rendering="crispEdges" role="img" aria-label="Mã QR hồ sơ ${esc(payload)}">
+              ${rects}
+            </svg>
+            <div class="qr-code-text">${esc(payload)}</div>
+          </div>
+        `;
+      }
+
+      /* =====================================================================
+         9. BIỂU ĐỒ SVG THUẦN (KHÔNG THƯ VIỆN NGOÀI – 100% OFFLINE)
+         ===================================================================== */
+      function renderVitalsTrendSVG(history) {
+        if (!history || history.length === 0) {
+          return '<p>Chưa có dữ liệu lịch sử để vẽ biểu đồ.</p>';
+        }
+        const recent = history.slice(-6);
+        const W = 620, H = 240, padL = 48, padR = 54, padT = 26, padB = 42;
+        const chartW = W - padL - padR;
+        const chartH = H - padT - padB;
+        const maxBP = 210, minBP = 50;
+        const maxGlu = 20, minGlu = 2;
+
+        const xPos = idx => recent.length === 1 ? padL + chartW / 2 : padL + (idx / (recent.length - 1)) * chartW;
+        const yBP = val => padT + chartH - ((Math.min(Math.max(val, minBP), maxBP) - minBP) / (maxBP - minBP)) * chartH;
+        const yGlu = val => padT + chartH - ((Math.min(Math.max(val, minGlu), maxGlu) - minGlu) / (maxGlu - minGlu)) * chartH;
+
+        let gridLines = '';
+        [60, 100, 140, 180].forEach(val => {
+          const y = yBP(val);
+          const isWarn = val === 140;
+          gridLines += `
+            <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${isWarn ? '#B71C1C' : '#CCCCCC'}" stroke-width="${isWarn ? '1.5' : '1'}" ${isWarn ? 'stroke-dasharray="5,4"' : ''}/>
+            <text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" font-weight="700" fill="${isWarn ? '#B71C1C' : '#222222'}">${val}</text>
+          `;
+        });
+
+        // Trục phải cho Đường huyết
+        [4, 8, 12, 16].forEach(val => {
+          const y = yGlu(val);
+          gridLines += `<text x="${W - padR + 8}" y="${y + 4}" text-anchor="start" font-size="11" font-weight="700" fill="#B45309">${val}</text>`;
+        });
+
+        const sysPts = recent.map((h, i) => `${xPos(i)},${yBP(h.sys)}`).join(' ');
+        const diaPts = recent.map((h, i) => `${xPos(i)},${yBP(h.dia)}`).join(' ');
+        const gluPts = recent.map((h, i) => `${xPos(i)},${yGlu(h.glucose)}`).join(' ');
+
+        let dotsAndLabels = '';
+        recent.forEach((h, i) => {
+          const x = xPos(i);
+          const shortDate = (h.date || '').slice(5, 10);
+          dotsAndLabels += `
+            <circle cx="${x}" cy="${yBP(h.sys)}" r="4.5" fill="#005A9C"/>
+            <text x="${x}" y="${yBP(h.sys) - 8}" text-anchor="middle" font-size="11" font-weight="700" fill="#005A9C">${h.sys}</text>
+            <circle cx="${x}" cy="${yBP(h.dia)}" r="4" fill="#0B5345"/>
+            <circle cx="${x}" cy="${yGlu(h.glucose)}" r="4.5" fill="#B45309"/>
+            <text x="${x}" y="${H - 14}" text-anchor="middle" font-size="11" font-weight="700" fill="#111111">${esc(shortDate)}</text>
+          `;
+        });
+
+        return `
+          <div class="chart-wrap">
+            <div class="flex-row" style="margin-bottom:8px; font-size:0.88rem; font-weight:700;">
+              <span style="color:#005A9C;">■ HA Tâm thu (mmHg)</span>
+              <span style="color:#0B5345;">■ HA Tâm trương (mmHg)</span>
+              <span style="color:#B45309;">■ Đường huyết (mmol/L – trục phải)</span>
+              <span style="color:#B71C1C;">--- Ngưỡng HA 140</span>
+            </div>
+            <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Biểu đồ diễn biến huyết áp và đường huyết">
+              <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#111111" stroke-width="1.5"/>
+              <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#111111" stroke-width="1.5"/>
+              ${gridLines}
+              ${recent.length > 1 ? `<polyline fill="none" stroke="#005A9C" stroke-width="2.5" points="${sysPts}"/>` : ''}
+              ${recent.length > 1 ? `<polyline fill="none" stroke="#0B5345" stroke-width="2" stroke-dasharray="4,3" points="${diaPts}"/>` : ''}
+              ${recent.length > 1 ? `<polyline fill="none" stroke="#B45309" stroke-width="2.5" points="${gluPts}"/>` : ''}
+              ${dotsAndLabels}
+            </svg>
+          </div>
+        `;
+      }
+
+      function renderDiseaseBarChartSVG(outbreaks) {
+        const categories = [
+          'Sốt xuất huyết',
+          'Sốt rét',
+          'Viêm phổi / Cúm mùa',
+          'Tiêu hóa do nguồn nước',
+          'Ký sinh trùng / Ngoài da'
+        ];
+        const shortLabels = ['Sốt XH', 'Sốt rét', 'Hô hấp/Cúm', 'Tiêu hóa', 'Da liễu'];
+        const totals = categories.map(cat =>
+          outbreaks.filter(o => o.disease === cat).reduce((sum, o) => sum + Number(o.cases || 0), 0)
+        );
+        const maxVal = Math.max(10, ...totals);
+        const W = 560, H = 230, padL = 42, padR = 16, padT = 24, padB = 46;
+        const chartW = W - padL - padR;
+        const chartH = H - padT - padB;
+        const barW = 54;
+        const step = chartW / categories.length;
+
+        let bars = '';
+        totals.forEach((val, idx) => {
+          const h = (val / maxVal) * chartH;
+          const x = padL + idx * step + (step - barW) / 2;
+          const y = padT + chartH - h;
+          const color = idx < 2 ? '#B71C1C' : '#0B5345';
+          bars += `
+            <rect x="${x}" y="${y}" width="${barW}" height="${h}" fill="${color}" stroke="#111111" stroke-width="1"/>
+            <text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" font-size="13" font-weight="800" fill="#111111">${val} ca</text>
+            <text x="${x + barW / 2}" y="${H - 18}" text-anchor="middle" font-size="12" font-weight="700" fill="#111111">${shortLabels[idx]}</text>
+          `;
+        });
+
+        return `
+          <div class="chart-wrap">
+            <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Biểu đồ số ca bệnh theo mùa">
+              <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#111111" stroke-width="1.5"/>
+              <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#111111" stroke-width="1.5"/>
+              <line x1="${padL}" y1="${padT + chartH / 2}" x2="${W - padR}" y2="${padT + chartH / 2}" stroke="#CCCCCC" stroke-width="1"/>
+              <text x="${padL - 8}" y="${padT + 5}" text-anchor="end" font-size="11" font-weight="700">${maxVal}</text>
+              <text x="${padL - 8}" y="${padT + chartH / 2 + 4}" text-anchor="end" font-size="11" font-weight="700">${Math.round(maxVal / 2)}</text>
+              <text x="${padL - 8}" y="${H - padB + 4}" text-anchor="end" font-size="11" font-weight="700">0</text>
+              ${bars}
+            </svg>
+          </div>
+        `;
+      }
+
+      function renderTimeComparisonSVG() {
+        const rows = [
+          { label: 'Tra cứu hồ sơ', digital: 0.4, paper: 3.5 },
+          { label: 'Ghi & phân loại chỉ số', digital: 1.2, paper: 4.0 },
+          { label: 'Tổng hợp chuyển tuyến', digital: 0.9, paper: 3.5 },
+          { label: 'TỔNG TB / 1 CA BỆNH', digital: 2.5, paper: 11.0 }
+        ];
+        const maxMin = 12;
+        const W = 560, H = 235, padL = 165, padR = 64, padT = 16;
+        let content = '';
+        rows.forEach((r, idx) => {
+          const y0 = padT + idx * 54;
+          const wDig = (r.digital / maxMin) * (W - padL - padR);
+          const wPap = (r.paper / maxMin) * (W - padL - padR);
+          content += `
+            <text x="${padL - 10}" y="${y0 + 22}" text-anchor="end" font-size="12" font-weight="${idx === 3 ? '800' : '700'}" fill="#111111">${r.label}</text>
+            <rect x="${padL}" y="${y0 + 2}" width="${Math.max(wDig, 6)}" height="16" fill="#0B5345" stroke="#111111" stroke-width="1"/>
+            <text x="${padL + wDig + 8}" y="${y0 + 14}" font-size="12" font-weight="800" fill="#0B5345">${r.digital} phút</text>
+            <rect x="${padL}" y="${y0 + 22}" width="${wPap}" height="16" fill="#777777" stroke="#111111" stroke-width="1"/>
+            <text x="${padL + wPap + 8}" y="${y0 + 34}" font-size="12" font-weight="700" fill="#222222">${r.paper} phút</text>
+          `;
+        });
+        return `
+          <div class="chart-wrap">
+            <div class="flex-row" style="margin-bottom:8px; font-size:0.88rem; font-weight:700;">
+              <span style="color:#0B5345;">■ Hồ sơ điện tử (TB ~2.5 phút/ca – Giảm 77% thời gian)</span>
+              <span style="color:#444444;">■ Sổ giấy truyền thống (TB ~11.0 phút/ca)</span>
+            </div>
+            <svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Biểu đồ so sánh thời gian xử lý điện tử và sổ giấy">
+              <line x1="${padL}" y1="8" x2="${padL}" y2="${H - 8}" stroke="#111111" stroke-width="1.5"/>
+              ${content}
+            </svg>
+          </div>
+        `;
+      }
+
+      /* =====================================================================
+         10. BANNER MIỄN TRỪ TRÁCH NHIỆM CHUYÊN MÔN (BẮT BUỘC HIỂN THỊ)
+         ===================================================================== */
+      function renderDisclaimerBanner(compact) {
+        return `
+          <div class="banner banner-disclaimer" role="note">
+            <div class="flex-between">
+              <div>
+                <strong>⚠ MIỄN TRỪ TRÁCH NHIỆM CHUYÊN MÔN Y TẾ:</strong>
+                Hệ thống <strong>chỉ hỗ trợ sàng lọc, cảnh báo sớm và quản lý hồ sơ sức khỏe</strong>,
+                <strong>KHÔNG thay thế chẩn đoán lâm sàng của bác sĩ</strong> hay can thiệp cấp cứu tối khẩn cấp.
+                Khi có dấu hiệu nguy kịch (khó thở dữ dội, đau ngực, hôn mê, rắn cắn, ngộ độc), hãy gọi cấp cứu ngay.
+              </div>
+              ${compact ? '' : `
+              <div class="flex-row" style="margin-top:8px;">
+                <a href="tel:115" class="btn btn-danger btn-sm">📞 ${esc(t('call115'))}</a>
+                <a href="tel:0235388115" class="btn btn-blue btn-sm">🏥 ${esc(t('callStation'))}: 0235.388.115</a>
+              </div>`}
+            </div>
+          </div>
+        `;
+      }
+
+      /* =====================================================================
+         11. ĐIỀU HƯỚNG & BẢO VỆ PHÂN QUYỀN NGHIÊM NGẶT (STRICT ROLE GUARD)
+         ===================================================================== */
+      function navigate(targetView) {
+        // Kiểm tra quyền tuyệt đối: đã đăng nhập vai trò nào chỉ được ở đúng không gian đó
+        if (targetView === 'citizen' && (!state.currentUser || state.currentUser.role !== 'citizen')) {
+          showToast('Từ chối truy cập: Bạn cần đăng nhập bằng tài khoản tại Cổng Người dân.', 'red');
+          state.view = 'login-citizen';
+          state.authMode = 'login';
+          renderAll();
+          return;
+        }
+        if (targetView === 'staff' && (!state.currentUser || state.currentUser.role !== 'staff')) {
+          showToast('Từ chối truy cập: Chỉ Tài khoản Tổng Cán bộ Y tế xã mới có quyền vào phân hệ này.', 'red');
+          state.view = 'login-staff';
+          state.authMode = 'login';
+          renderAll();
+          return;
+        }
+
+        // Chặn người đang đăng nhập nhảy trực tiếp sang cổng đăng nhập nếu chưa đăng xuất
+        if (state.currentUser && targetView.startsWith('login-')) {
+          showToast('Vui lòng đăng xuất tài khoản hiện tại trước khi chuyển sang cổng đăng nhập khác.', 'yellow');
+          return;
+        }
+
+        state.view = targetView;
+        state.authMode = 'login';
+        state.lastVitalsResult = null;
+        state.lastScreeningResult = null;
+        state.lastRegisteredAccount = null;
+        document.body.classList.toggle('citizen-mode', targetView === 'citizen');
+        window.scrollTo(0, 0);
+        renderAll();
+      }
+
+      function handleRoleLogin(expectedRole, event) {
+        event.preventDefault();
+        const form = event.target;
+        const username = (form.username.value || '').trim();
+        const password = (form.password.value || '').trim();
+        const errorBox = document.getElementById('login-error-box');
+
+        if (!username || !password) {
+          errorBox.innerHTML = `<div class="banner banner-red"><strong>Lỗi nhập liệu:</strong> Vui lòng nhập đầy đủ Tên đăng nhập và Mật khẩu.</div>`;
+          return;
+        }
+
+        const acc = getAllAccounts().find(a => a.username.toLowerCase() === username.toLowerCase());
+        if (!acc) {
+          errorBox.innerHTML = `<div class="banner banner-red"><strong>Đăng nhập thất bại:</strong> Tài khoản "${esc(username)}" không tồn tại trong hệ thống. Nếu chưa có tài khoản, hãy chuyển sang mục <strong>Đăng ký tài khoản mới</strong> ngay trong cổng này.</div>`;
+          return;
+        }
+
+        // CHẶN ĐĂNG NHẬP CHÉO NGHIÊM NGẶT GIỮA 2 PHÂN HỆ
+        if (acc.role !== expectedRole) {
+          const roleLabels = {
+            citizen: 'Người dân',
+            staff: 'Cán bộ Y tế xã (Tài khoản Tổng)'
+          };
+          errorBox.innerHTML = `
+            <div class="banner banner-red">
+              <strong>⛔ TỪ CHỐI TRUY CẬP (PHÂN QUYỀN ĐỘC LẬP):</strong><br>
+              Tài khoản <code>${esc(username)}</code> thuộc nhóm <strong>${roleLabels[acc.role] || acc.role}</strong>,
+              KHÔNG thuộc phân hệ <strong>${roleLabels[expectedRole]}</strong>.<br>
+              Hệ thống nghiêm cấm đăng nhập chéo giữa các vai trò. Vui lòng quay lại Trang chủ và chọn đúng cổng đăng nhập.
+            </div>
+          `;
+          return;
+        }
+
+        if (acc.pass !== password) {
+          errorBox.innerHTML = `<div class="banner banner-red"><strong>Sai mật khẩu:</strong> Vui lòng kiểm tra lại mật khẩu cho tài khoản ${esc(username)}.</div>`;
+          return;
+        }
+
+        // Đăng nhập hợp lệ
+        state.currentUser = acc;
+        if (acc.role === 'citizen') {
+          state.activeCitizenId = acc.citizenId;
+          state.citizenTab = 'profile';
+          showToast(`Đăng nhập thành công: Xin chào ${acc.name} (Phân hệ Người dân).`, 'green');
+          navigate('citizen');
+        } else if (acc.role === 'staff') {
+          state.staffTab = 'triage';
+          showToast(`Đăng nhập thành công: ${acc.name} (Toàn quyền Cán bộ Y tế xã).`, 'green');
+          navigate('staff');
+        }
+      }
+
+      function handleRegisterSubmit(role, event) {
+        event.preventDefault();
+        const f = event.target;
+        const errorBox = document.getElementById('register-error-box');
+        const showErr = msg => {
+          if (errorBox) errorBox.innerHTML = `<div class="banner banner-red"><strong>Lỗi đăng ký:</strong> ${msg}</div>`;
+        };
+
+        const username = (f.username.value || '').trim();
+        const password = (f.password.value || '').trim();
+        const confirmPass = (f.confirmPassword.value || '').trim();
+        const fullName = (f.fullName.value || '').trim();
+
+        if (!username || !password || !confirmPass || !fullName) {
+          showErr('Vui lòng điền đầy đủ tất cả các trường bắt buộc có dấu (*).');
+          return;
+        }
+        if (!/^[a-zA-Z0-9_.-]{3,30}$/.test(username)) {
+          showErr('Tên đăng nhập phải từ 3–30 ký tự, viết liền không dấu (chỉ gồm chữ cái, số, dấu gạch dưới hoặc dấu chấm).');
+          return;
+        }
+        if (password.length < 6) {
+          showErr('Mật khẩu phải có ít nhất 6 ký tự.');
+          return;
+        }
+        if (password !== confirmPass) {
+          showErr('Mật khẩu nhập lại không khớp. Vui lòng kiểm tra lại.');
+          return;
+        }
+        if (getAllAccounts().some(a => a.username.toLowerCase() === username.toLowerCase())) {
+          showErr(`Tên đăng nhập <code>${esc(username)}</code> đã tồn tại. Vui lòng chọn tên đăng nhập khác.`);
+          return;
+        }
+
+        if (!Array.isArray(state.db.registeredAccounts)) {
+          state.db.registeredAccounts = [];
+        }
+
+        if (role === 'citizen') {
+          const birthYear = Number(f.birthYear.value);
+          if (Number.isNaN(birthYear) || birthYear < 1910 || birthYear > 2026) {
+            showErr('Năm sinh không hợp lệ (từ 1910 đến 2026).');
+            return;
+          }
+          const gender = f.gender.value || 'Nam';
+          const village = f.village.value || VILLAGES[0].name;
+          const cccd = (f.cccd.value || '').trim() || 'Chưa cập nhật';
+          const phone = (f.phone.value || '').trim() || 'Chưa cập nhật';
+          const epiHistory = (f.epiHistory.value || '').trim() || 'Hồ sơ sức khỏe đăng ký mới qua Cổng Người dân.';
+          const priorities = Array.from(f.querySelectorAll('input[name="priorities"]:checked')).map(i => i.value);
+
+          const num = state.db.citizens.length + 1;
+          const newId = 'BN' + String(num).padStart(3, '0');
+          const newQR = 'TYT-DNQN-' + String(num).padStart(4, '0');
+
+          state.db.citizens.push({
+            id: newId,
+            qrCode: newQR,
+            name: fullName,
+            birthYear: birthYear,
+            gender: gender,
+            village: village,
+            cccd: cccd,
+            phone: phone,
+            priorities: priorities,
+            epiHistory: epiHistory,
+            redAcknowledged: true,
+            vitalsHistory: [],
+            meds: [],
+            reminders: [
+              { title: 'Nhập lần đo 6 chỉ số sinh tồn đầu tiên', due: 'Hôm nay' }
+            ],
+            screenings: []
+          });
+
+          const newAcc = {
+            username: username,
+            pass: password,
+            role: 'citizen',
+            name: fullName,
+            citizenId: newId,
+            familyIds: [newId],
+            village: village,
+            qrCode: newQR
+          };
+          state.db.registeredAccounts.push(newAcc);
+          recordSyncOperation(`Đăng ký tài khoản Người dân mới: ${fullName} (${username} – ${newQR})`);
+          state.lastRegisteredAccount = newAcc;
+          showToast(`Đăng ký thành công tài khoản Người dân "${username}" và đã cấp mã QR ${newQR}!`, 'green');
+          renderAll();
+          return;
+        }
+
+        if (role === 'staff') {
+          const title = (f.title.value || '').trim();
+          const verifyCode = (f.verifyCode.value || '').trim();
+          if (!title) {
+            showErr('Vui lòng nhập Chức danh / Đơn vị công tác tại Trạm Y tế xã.');
+            return;
+          }
+          if (verifyCode.toUpperCase() !== STAFF_REGISTER_CODE) {
+            showErr('Mã xác thực Trạm Y tế xã không chính xác. Vui lòng nhập đúng mã nội bộ do Trạm Y tế cấp.');
+            return;
+          }
+
+          const newAcc = {
+            username: username,
+            pass: password,
+            role: 'staff',
+            name: fullName,
+            title: title
+          };
+          state.db.registeredAccounts.push(newAcc);
+          recordSyncOperation(`Đăng ký tài khoản Cán bộ Y tế mới: ${fullName} (${username})`);
+          state.lastRegisteredAccount = newAcc;
+          showToast(`Đăng ký thành công tài khoản Cán bộ Y tế xã "${username}"!`, 'green');
+          renderAll();
+        }
+      }
+
+      function logout() {
+        state.currentUser = null;
+        state.activeCitizenId = null;
+        state.authMode = 'login';
+        state.lastRegisteredAccount = null;
+        state.view = 'landing';
+        document.body.classList.remove('citizen-mode');
+        showToast('Đã đăng xuất an toàn khỏi hệ thống.', 'info');
+        renderAll();
+      }
+
+      /* =====================================================================
+         12. RENDER THANH OFFLINE-FIRST, HEADER VÀ THÔNG BÁO
+         ===================================================================== */
+      function renderOfflineBar() {
+        const bar = document.getElementById('offline-bar');
+        const offline = isEffectivelyOffline();
+        const queueLen = state.db.syncQueue.length;
+        bar.className = 'offline-bar no-print' + (offline ? ' is-offline' : '');
+
+        let statusText = '';
+        if (offline) {
+          statusText = queueLen > 0
+            ? `Đang ngoại tuyến – Đã lưu ${queueLen} hồ sơ chờ đồng bộ`
+            : 'Đang ngoại tuyến (Offline-First) – Dữ liệu mới sẽ tự lưu cục bộ trên máy';
+        } else {
+          statusText = queueLen > 0
+            ? `Trực tuyến – Còn ${queueLen} hồ sơ chờ đồng bộ`
+            : 'Trực tuyến (4G/Wi-Fi) – Dữ liệu đã đồng bộ cục bộ';
+        }
+
+        bar.innerHTML = `
+          <div class="offline-bar-inner">
+            <div class="offline-status-text">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>${esc(statusText)}</span>
+            </div>
+            <div class="offline-actions">
+              ${offline
+                ? `<button type="button" class="btn btn-inverted" onclick="app.reconnectAndSync()">📶 Bật lại mạng & Đồng bộ ngay${queueLen > 0 ? ` (${queueLen})` : ''}</button>`
+                : `<button type="button" class="btn btn-inverted" onclick="app.toggleSimulateOffline()">📵 Giả lập mất sóng</button>`
+              }
+              ${!offline && queueLen > 0
+                ? `<button type="button" class="btn btn-inverted" onclick="app.syncNow()">🔄 Đồng bộ ngay (${queueLen})</button>`
+                : ''
+              }
+              <button type="button" class="btn btn-inverted" onclick="app.toggleLang()">
+                🌐 ${state.lang === 'vi' ? 'Tiếng Cơ Tu (Mẫu)' : 'Tiếng Việt'}
+              </button>
+              <a href="tel:115" class="btn btn-danger btn-sm" style="min-height:40px; padding:6px 10px; font-size:0.86rem;">📞 115</a>
+              <a href="tel:0235388115" class="btn btn-blue btn-sm" style="min-height:40px; padding:6px 10px; font-size:0.86rem;">🏥 Trạm Y tế</a>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderHeader() {
+        const el = document.getElementById('app-header');
+        const user = state.currentUser;
+        const roleLabelMap = {
+          citizen: 'Người dân',
+          staff: 'Cán bộ Y tế xã (Tổng)'
+        };
+
+        el.innerHTML = `
+          <div class="app-header-inner">
+            <div class="brand" onclick="app.handleBrandClick()">
+              <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true">
+                <rect x="1" y="1" width="40" height="40" fill="#0B5345" stroke="#111111" stroke-width="2" rx="3"/>
+                <rect x="17" y="8" width="8" height="26" fill="#FFFFFF"/>
+                <rect x="8" y="17" width="26" height="8" fill="#FFFFFF"/>
+              </svg>
+              <div>
+                <div class="brand-title">${esc(t('appName'))}</div>
+                <div class="brand-sub">${esc(t('appSub'))}</div>
+              </div>
+            </div>
+            <div class="header-user-controls">
+              ${user
+                ? `
+                  <div class="user-chip">👤 ${esc(user.name)} • ${roleLabelMap[user.role]}</div>
+                  <button type="button" class="btn btn-dark btn-sm" onclick="app.logout()">${esc(t('logout'))}</button>
+                `
+                : (state.view !== 'landing'
+                  ? `<button type="button" class="btn btn-sm" onclick="app.navigate('landing')">← ${esc(t('backHome'))}</button>`
+                  : `<button type="button" class="btn btn-danger btn-sm" onclick="app.navigate('first-aid-public')">🩹 ${esc(t('firstAidBtn'))}</button>`
+                )
+              }
+            </div>
+          </div>
+        `;
+      }
+
+      function renderToast() {
+        const root = document.getElementById('toast-root');
+        if (!state.toast) {
+          root.innerHTML = '';
+          return;
+        }
+        const map = {
+          red: 'banner-red',
+          orange: 'banner-orange',
+          yellow: 'banner-yellow',
+          green: 'banner-green',
+          info: 'banner-info'
+        };
+        const cls = map[state.toast.tone] || 'banner-info';
+        root.innerHTML = `
+          <div class="toast-banner ${cls}">
+            <span>${esc(state.toast.msg)}</span>
+            <button type="button" class="btn btn-sm" onclick="app.clearToast()" aria-label="Đóng thông báo">Đóng ✕</button>
+          </div>
+        `;
+      }
+
+      /* =====================================================================
+         13. PHÂN HỆ 1: CỔNG THÔNG TIN & ĐIỀU HƯỚNG (LANDING PAGE – CHỈ 2 CỔNG)
+         ===================================================================== */
+      function renderLandingView() {
+        return `
+          <section class="section" style="padding-top:0;">
+            <div class="flex-between" style="margin-bottom:12px;">
+              <div>
+                <h1>Hệ thống Trạm Y Tế Số Vùng Cao – Đà Nẵng & Quảng Nam</h1>
+                <p style="font-size:1.05rem;">
+                  Giải pháp chuyển đổi số y tế cơ sở vận hành <strong>Offline-First</strong>, kết nối trực tiếp
+                  người dân miền núi và Trạm Y tế xã nhằm phòng bệnh chủ động, cảnh báo sớm đa cấp (Vàng – Cam – Đỏ)
+                  và chuyển tuyến liền mạch bằng mã QR.
+                </p>
+              </div>
+              <div class="flex-row">
+                <button type="button" class="btn btn-danger" onclick="app.navigate('first-aid-public')">🩹 ${esc(t('firstAidBtn'))}</button>
+              </div>
+            </div>
+            ${renderDisclaimerBanner(false)}
+          </section>
+
+          <!-- 2 CỔNG ĐĂNG NHẬP ĐỘC LẬP (HỖ TRỢ ĐĂNG KÝ NGAY TRONG MỖI CỔNG) -->
+          <section class="section">
+            <h2>Chọn Cổng Đăng nhập</h2>
+            <p>
+              Hệ thống phân tách chặt chẽ <strong>Cổng Người dân</strong> và <strong>Cổng Cán bộ Y tế xã</strong>.
+              Người dùng lần đầu có thể <strong>đăng ký tài khoản mới trực tiếp ngay bên trong từng cổng</strong>.
+            </p>
+            <div class="grid grid-2">
+              <div class="panel-strong">
+                <div class="badge badge-green" style="margin-bottom:8px;">CỔNG 1 • /login-citizen</div>
+                <h3>🏠 ${esc(t('citizenPortal'))}</h3>
+                <p>Dành cho người cao tuổi, thai phụ, gia đình có trẻ nhỏ và người bệnh mạn tính. <strong>Chỉ xem dữ liệu cá nhân/gia đình</strong>, nhập nhanh 6 chỉ số, nhận lịch uống thuốc 1 chạm, xem mã QR sức khỏe và hỗ trợ đăng ký tài khoản mới ngay trong cổng.</p>
+                <button type="button" class="btn btn-primary btn-lg btn-block" onclick="app.navigate('login-citizen')">
+                  Vào Cổng Người dân →
+                </button>
+              </div>
+
+              <div class="panel-strong">
+                <div class="badge badge-red" style="margin-bottom:8px;">CỔNG 2 • /login-staff</div>
+                <h3>🏥 ${esc(t('staffPortal'))}</h3>
+                <p>Dành riêng cho Bác sĩ/Y tá Trạm Y tế xã . <strong>Toàn quyền quản lý địa bàn</strong>: cảnh báo Đỏ–Cam–Vàng, ổ dịch theo mùa, hội chẩn tuyến trên, chuyển tuyến QR, thống kê Pilot và hỗ trợ đăng ký tài khoản cán bộ mới (kèm mã xác thực Trạm).</p>
+                <button type="button" class="btn btn-blue btn-lg btn-block" onclick="app.navigate('login-staff')">
+                  Vào Cổng Cán bộ Y tế xã →
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- HƯỚNG DẪN CÁCH SỬ DỤNG HỆ THỐNG THEO TỪNG ĐỐI TƯỢNG -->
+          <section class="section">
+            <h2>Hướng dẫn cách sử dụng hệ thống theo từng đối tượng</h2>
+            <p>
+              Quy trình vận hành tinh gọn theo 3 bước dành cho <strong>Người dân</strong> và
+              <strong>Đội ngũ Y tế xã</strong> (hỗ trợ cả khi mất sóng 4G):
+            </p>
+            <div class="table-wrap guide-table-wrap">
+              <table class="guide-table">
+                <thead>
+                  <tr>
+                    <th>Đối tượng sử dụng</th>
+                    <th>Bước 1 – Truy cập, Đăng nhập & Đăng ký</th>
+                    <th>Bước 2 – Thao tác nghiệp vụ chính</th>
+                    <th>Bước 3 – Xử lý cảnh báo & Ngoại tuyến (Offline)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="guide-role-cell" data-label="Đối tượng sử dụng">
+                      <strong>1. Người dân</strong><br>
+                      <span style="font-size:0.92rem; color:var(--text-muted);">(Người cao tuổi, thai phụ, gia đình, người bệnh mạn tính)</span>
+                    </td>
+                    <td data-label="Bước 1 – Truy cập, Đăng nhập & Đăng ký">
+                      Chọn đúng cổng <strong>"Cổng Người dân"</strong> để đăng nhập. Nếu chưa có tài khoản, chọn ngay mục <strong>Đăng ký tài khoản mới</strong> trong cổng để tự tạo hồ sơ sức khỏe và nhận mã QR cá nhân (chỉ xem được dữ liệu của bản thân/gia đình).
+                    </td>
+                    <td data-label="Bước 2 – Thao tác nghiệp vụ chính">
+                      Xem hồ sơ sức khỏe số và mã QR cá nhân; bấm 1 chạm <strong>"Đã uống"</strong> trên lịch nhắc thuốc; nhập 6 chỉ số sinh tồn (Huyết áp, Nhịp tim, Nhiệt độ, SpO2, Đường huyết, BMI) và tick bảng sàng lọc triệu chứng.
+                    </td>
+                    <td data-label="Bước 3 – Xử lý cảnh báo & Ngoại tuyến (Offline)">
+                      Xem kết quả cảnh báo tức thì (<strong>Vàng/Cam/Đỏ</strong>) và hướng dẫn tự chăm sóc; mở ngay <strong>Sổ tay Sơ cứu vùng cao</strong> (7 tình huống Offline) hoặc bấm nút gọi <strong>115 / Trạm Y tế xã</strong> khi khẩn cấp.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="guide-role-cell" data-label="Đối tượng sử dụng">
+                      <strong>2. Đội ngũ Y tế xã</strong><br>
+                      <span style="font-size:0.92rem; color:var(--text-muted);">(Bác sĩ/Y tá Trạm Y tế xã – Tài khoản Tổng)</span>
+                    </td>
+                    <td data-label="Bước 1 – Truy cập, Đăng nhập & Đăng ký">
+                      Chọn đúng cổng <strong>"Cổng Cán bộ Y tế xã (Tổng)"</strong> để đăng nhập mở toàn quyền quản trị dữ liệu y tế toàn địa bàn. Cán bộ mới có thể chọn <strong>Đăng ký tài khoản mới</strong> ngay trong cổng kèm mã xác thực nội bộ của Trạm Y tế.
+                    </td>
+                    <td data-label="Bước 2 – Thao tác nghiệp vụ chính">
+                      Theo dõi <strong>Bảng điều khiển 2 chiều</strong> phân tầng nguy cơ <strong>Đỏ – Cam – Vàng</strong> tự động, xem chi tiết hồ sơ và biểu đồ diễn biến huyết áp/đường huyết; cập nhật ổ dịch theo mùa và thôn bản.
+                    </td>
+                    <td data-label="Bước 3 – Xử lý cảnh báo & Ngoại tuyến (Offline)">
+                      Tiếp nhận cờ Đỏ cảnh báo khẩn để xử trí ngay, lập phiếu <strong>Hội chẩn trực tuyến (Telemedicine)</strong> đính kèm ảnh gửi tuyến trên, xuất/in <strong>Phiếu chuyển tuyến có mã QR</strong> và theo dõi <strong>Thống kê KPI Pilot</strong>.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `;
+      }
+
+      /* =====================================================================
+         14. 2 MÀN HÌNH ĐĂNG NHẬP ĐỘC LẬP (TÍCH HỢP ĐĂNG KÝ NGAY TRONG MỖI CỔNG)
+         ===================================================================== */
+      function renderLoginPortal(role) {
+        const isCitizen = role === 'citizen';
+        const config = {
+          citizen: {
+            routeLabel: '/login-citizen',
+            badgeClass: 'badge-green',
+            title: 'Cổng NGƯỜI DÂN',
+            desc: 'Đăng nhập hoặc đăng ký tài khoản Người dân để xem hồ sơ sức khỏe cá nhân/gia đình, nhập 6 chỉ số, nhận mã QR và lịch nhắc uống thuốc.',
+            btnClass: 'btn-primary',
+            demoHtml: `
+              <strong>Tài khoản thử nghiệm (Phân hệ Người dân):</strong><br>
+              • Tài khoản 1: <code>nd01</code> / Mật khẩu: <code>123456</code> (Ông Hồ Văn A – Thôn A Rớc & cháu Hồ Văn Bé)<br>
+              • Tài khoản 2: <code>nd02</code> / Mật khẩu: <code>123456</code> (Chị Bhnướch Thị B – Thai phụ, Thôn Kinonh)<br>
+              <em>Kiểm thử bảo mật: Nếu nhập tài khoản Cán bộ Y tế (<code>cbyt_admin</code>) tại đây, hệ thống sẽ từ chối ngay.</em>
+            `
+          },
+          staff: {
+            routeLabel: '/login-staff',
+            badgeClass: 'badge-red',
+            title: 'Cổng CÁN BỘ Y TẾ XÃ (Tài khoản Tổng)',
+            desc: 'Đăng nhập hoặc đăng ký tài khoản Cán bộ Y tế xã để quản trị toàn diện địa bàn. Nghiêm cấm tài khoản Người dân truy cập.',
+            btnClass: 'btn-blue',
+            demoHtml: `
+              <strong>Tài khoản thử nghiệm (Tài khoản Tổng – Cán bộ Y tế xã):</strong><br>
+              • Tài khoản Tổng: <code>cbyt_admin</code> / Mật khẩu: <code>admin123</code> (BS. Trần Viết Thiện – Trưởng Trạm Y tế xã)<br>
+              <em>Kiểm thử bảo mật: Nếu nhập tài khoản Người dân (<code>nd01</code>), hệ thống sẽ từ chối truy cập ngay lập tức.</em>
+            `
+          }
+        }[role];
+
+        const mode = state.authMode === 'register' ? 'register' : 'login';
+        const done = state.lastRegisteredAccount && state.lastRegisteredAccount.role === role
+          ? state.lastRegisteredAccount
+          : null;
+
+        let bodyHtml = '';
+
+        if (mode === 'login') {
+          bodyHtml = `
+            <div id="login-error-box" role="alert"></div>
+
+            <form onsubmit="app.handleRoleLogin('${role}', event)" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="login-username">Tên đăng nhập</label>
+                <input id="login-username" name="username" type="text" class="form-control" autocomplete="username" placeholder="Nhập tên đăng nhập đúng vai trò..." required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="login-password">Mật khẩu</label>
+                <input id="login-password" name="password" type="password" class="form-control" autocomplete="current-password" placeholder="Nhập mật khẩu..." required>
+              </div>
+              <button type="submit" class="btn ${config.btnClass} btn-lg btn-block">
+                Đăng nhập vào ${config.title}
+              </button>
+            </form>
+
+            <div style="margin-top:12px;">
+              <button type="button" class="btn btn-block" onclick="app.setAuthMode('register')">
+                📝 Chưa có tài khoản? Đăng ký tài khoản mới ngay tại đây →
+              </button>
+            </div>
+
+            <div class="panel-subtle" style="margin-top:18px; margin-bottom:0; font-size:0.95rem;">
+              ${config.demoHtml}
+            </div>
+          `;
+        } else if (done) {
+          bodyHtml = `
+            <div class="banner banner-green">
+              <strong style="font-size:1.15rem;">✔ ĐĂNG KÝ TÀI KHOẢN THÀNH CÔNG!</strong><br>
+              Tài khoản đã được lưu vào hệ thống ${isEffectivelyOffline() ? '(đang lưu cục bộ chờ đồng bộ)' : 'và sẵn sàng sử dụng ngay'}.
+            </div>
+
+            <div class="${isCitizen ? 'grid grid-2' : ''}" style="margin-bottom:16px;">
+              <div class="panel-subtle" style="margin-bottom:0;">
+                <h3 style="margin-bottom:8px;">Thông tin tài khoản mới</h3>
+                <p><strong>Phân hệ:</strong> ${isCitizen ? 'Cổng Người dân' : 'Cổng Cán bộ Y tế xã (Tài khoản Tổng)'}</p>
+                <p><strong>Tên đăng nhập:</strong> <code>${esc(done.username)}</code></p>
+                <p><strong>Họ và tên:</strong> ${esc(done.name)}</p>
+                ${isCitizen
+                  ? `<p style="margin-bottom:0;"><strong>Thôn / Bản:</strong> ${esc(done.village)} • <strong>Mã hồ sơ:</strong> <code>${esc(done.citizenId)}</code></p>`
+                  : `<p style="margin-bottom:0;"><strong>Chức danh / Đơn vị:</strong> ${esc(done.title)}</p>`
+                }
+              </div>
+              ${isCitizen ? `
+                <div class="panel-subtle" style="text-align:center; margin-bottom:0;">
+                  <h3 style="margin-bottom:8px;">Mã QR Sức khỏe vừa cấp</h3>
+                  ${renderQRCodeSVG(done.qrCode, 140)}
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="grid grid-2">
+              <button type="button" class="btn ${config.btnClass} btn-lg btn-block" onclick="app.quickLoginRegistered()">
+                🚀 Vào ngay ${isCitizen ? 'Cổng Người dân' : 'Cổng Cán bộ Y tế xã'} →
+              </button>
+              <button type="button" class="btn btn-lg btn-block" onclick="app.setAuthMode('login')">
+                🔑 Quay lại màn hình Đăng nhập
+              </button>
+            </div>
+          `;
+        } else if (isCitizen) {
+          bodyHtml = `
+            <div id="register-error-box" role="alert"></div>
+
+            <form onsubmit="app.handleRegisterSubmit('citizen', event)" novalidate>
+              <div class="grid grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="reg-user">Tên đăng nhập *</label>
+                  <input id="reg-user" name="username" type="text" class="form-control" placeholder="VD: nd04 hoặc hovanminh" required>
+                  <span class="form-hint">Viết liền không dấu, 3–30 ký tự.</span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-name">Họ và tên đầy đủ *</label>
+                  <input id="reg-name" name="fullName" type="text" class="form-control" placeholder="VD: Alăng Thị M" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-pass">Mật khẩu *</label>
+                  <input id="reg-pass" name="password" type="password" class="form-control" placeholder="Tối thiểu 6 ký tự..." required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-pass2">Nhập lại mật khẩu *</label>
+                  <input id="reg-pass2" name="confirmPassword" type="password" class="form-control" placeholder="Nhập lại mật khẩu..." required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-year">Năm sinh *</label>
+                  <input id="reg-year" name="birthYear" type="number" class="form-control" min="1910" max="2026" value="1985" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-gender">Giới tính *</label>
+                  <select id="reg-gender" name="gender" class="form-control">
+                    <option value="Nam">Nam</option>
+                    <option value="Nữ">Nữ</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-village">Thôn / Bản cư trú *</label>
+                  <select id="reg-village" name="village" class="form-control">
+                    ${VILLAGES.map(v => `<option value="${esc(v.name)}">${esc(v.name)}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-phone">Số điện thoại liên hệ</label>
+                  <input id="reg-phone" name="phone" type="text" class="form-control" placeholder="VD: 0905112233">
+                </div>
+              </div>
+
+              <div class="grid grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="reg-cccd">Số CCCD (nếu có)</label>
+                  <input id="reg-cccd" name="cccd" type="text" class="form-control" placeholder="VD: 049085001234">
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-epi">Tiền sử bệnh / Ghi chú (tùy chọn)</label>
+                  <input id="reg-epi" name="epiHistory" type="text" class="form-control" placeholder="VD: Tăng huyết áp nhẹ, dị ứng thuốc...">
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Nhóm ưu tiên quản lý sức khỏe (chọn nếu thuộc nhóm):</label>
+                <div class="grid grid-3">
+                  ${PRIORITY_OPTIONS.map(pr => `
+                    <label class="check-item" style="margin:0;">
+                      <input type="checkbox" name="priorities" value="${esc(pr)}" onchange="this.parentElement.classList.toggle('checked', this.checked)">
+                      <span>${esc(pr)}</span>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg btn-block">
+                ✔ Hoàn tất đăng ký & Cấp mã QR ngay
+              </button>
+            </form>
+
+            <div style="margin-top:12px;">
+              <button type="button" class="btn btn-block" onclick="app.setAuthMode('login')">
+                ← Đã có tài khoản? Quay lại Đăng nhập Người dân
+              </button>
+            </div>
+          `;
+        } else {
+          bodyHtml = `
+            <div id="register-error-box" role="alert"></div>
+
+            <form onsubmit="app.handleRegisterSubmit('staff', event)" novalidate>
+              <div class="grid grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="reg-s-user">Tên đăng nhập Cán bộ *</label>
+                  <input id="reg-s-user" name="username" type="text" class="form-control" placeholder="VD: cbyt_linh hoặc bs_nam" required>
+                  <span class="form-hint">Viết liền không dấu, 3–30 ký tự.</span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-s-name">Họ và tên Bác sĩ / Y tá *</label>
+                  <input id="reg-s-name" name="fullName" type="text" class="form-control" placeholder="VD: BS. Nguyễn Văn Nam" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-s-pass">Mật khẩu *</label>
+                  <input id="reg-s-pass" name="password" type="password" class="form-control" placeholder="Tối thiểu 6 ký tự..." required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-s-pass2">Nhập lại mật khẩu *</label>
+                  <input id="reg-s-pass2" name="confirmPassword" type="password" class="form-control" placeholder="Nhập lại mật khẩu..." required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-s-title">Chức danh / Đơn vị công tác *</label>
+                  <input id="reg-s-title" name="title" type="text" class="form-control" placeholder="VD: Y sĩ đa khoa – Trạm Y tế xã" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="reg-s-code">Mã xác thực Trạm Y tế xã *</label>
+                  <input id="reg-s-code" name="verifyCode" type="text" class="form-control" placeholder="Nhập mã nội bộ Trạm Y tế..." required>
+                  <span class="form-hint">Bắt buộc để bảo vệ quyền quản trị toàn địa bàn.</span>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-blue btn-lg btn-block">
+                ✔ Hoàn tất đăng ký Cán bộ Y tế xã
+              </button>
+
+              <div class="panel-subtle" style="margin-top:16px; margin-bottom:0; font-size:0.94rem;">
+                <strong>Mã xác thực thử nghiệm (Pilot Trạm Y tế xã):</strong> <code>${STAFF_REGISTER_CODE}</code><br>
+                <em>Tài khoản đăng ký thành công sẽ có quyền truy cập Cổng Cán bộ Y tế xã và không thể đăng nhập chéo sang Cổng Người dân.</em>
+              </div>
+            </form>
+
+            <div style="margin-top:12px;">
+              <button type="button" class="btn btn-block" onclick="app.setAuthMode('login')">
+                ← Đã có tài khoản? Quay lại Đăng nhập Cán bộ Y tế xã
+              </button>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="container-narrow">
+            ${renderDisclaimerBanner(false)}
+            <div class="panel-strong">
+              <div class="flex-between" style="margin-bottom:10px;">
+                <span class="badge ${config.badgeClass}">ĐƯỜNG DẪN ĐỘC LẬP: ${config.routeLabel}</span>
+                <button type="button" class="btn btn-sm" onclick="app.navigate('landing')">← Đổi cổng khác</button>
+              </div>
+              <h1>${config.title}</h1>
+              <p>${config.desc}</p>
+
+              <!-- CHUYỂN NHANH ĐĂNG NHẬP / ĐĂNG KÝ NGAY TRONG CỔNG -->
+              <div class="grid grid-2" style="margin-bottom:18px;">
+                <button type="button" class="btn ${mode === 'login' ? config.btnClass : ''}" onclick="app.setAuthMode('login')">
+                  🔑 Đăng nhập
+                </button>
+                <button type="button" class="btn ${mode === 'register' ? config.btnClass : ''}" onclick="app.setAuthMode('register')">
+                  📝 Đăng ký tài khoản mới
+                </button>
+              </div>
+
+              ${bodyHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      /* =====================================================================
+         15. SỔ TAY SƠ CỨU VÙNG CAO (OFFLINE – DÙNG CHUNG CHO TRANG CHỦ & NGƯỜI DÂN)
+         ===================================================================== */
+      function renderFirstAidContent(showBackBtn) {
+        const activeFilter = state.firstAidFilter || 'all';
+        const visibleItems = activeFilter === 'all'
+          ? FIRST_AID_DATA
+          : FIRST_AID_DATA.filter(x => x.id === activeFilter);
+
+        return `
+          <div class="flex-between" style="margin-bottom:14px;">
+            <div>
+              <h2>🩹 Sổ tay Xử trí Khẩn cấp Vùng Cao (Hoạt động 100% Offline)</h2>
+              <p style="margin-bottom:0;">Hướng dẫn 2 cột đối lập (<strong>Nên làm ngay</strong> / <strong>Tuyệt đối không làm</strong>) cho 7 tình huống nguy hiểm thường gặp ở miền núi Đà Nẵng – Quảng Nam.</p>
+            </div>
+            ${showBackBtn ? `<button type="button" class="btn btn-sm" onclick="app.navigate('landing')">← Về trang chủ</button>` : ''}
+          </div>
+
+          <div class="grid grid-2" style="margin-bottom:18px;">
+            <a href="tel:115" class="btn btn-danger btn-lg">📞 ${esc(t('call115'))}</a>
+            <a href="tel:0235388115" class="btn btn-blue btn-lg">🏥 ${esc(t('callStation'))}</a>
+          </div>
+
+          <!-- THANH CHỌN NHANH 7 TÌNH HUỐNG SƠ CỨU -->
+          <div class="aid-filter-bar" role="group" aria-label="Chọn nhanh tình huống sơ cứu">
+            <button type="button" class="aid-filter-btn ${activeFilter === 'all' ? 'active' : ''}" onclick="app.setFirstAidFilter('all')">
+              📋 Tất cả (${FIRST_AID_DATA.length})
+            </button>
+            ${FIRST_AID_DATA.map(item => `
+              <button type="button" class="aid-filter-btn ${activeFilter === item.id ? 'active' : ''}" onclick="app.setFirstAidFilter('${item.id}')">
+                ${esc(item.shortTitle)}
+              </button>
+            `).join('')}
+          </div>
+
+          ${visibleItems.map(item => `
+            <div class="panel-strong">
+              <div class="aid-header-row">
+                <div class="aid-illus-wrap">
+                  ${getFirstAidIllusSVG(item.id)}
+                  <h3 style="margin:0; font-size:1.22rem;">${esc(item.title)}</h3>
+                </div>
+              </div>
+              <div class="banner banner-red" style="margin-bottom:12px;">
+                <strong>Nguyên tắc vàng:</strong> ${esc(item.urgentNote)}
+              </div>
+              <div class="grid grid-2">
+                <div class="aid-do">
+                  <h4 style="color:#0B5D3B; margin-bottom:8px;">✔ ${esc(t('doTitle'))}</h4>
+                  <ul class="aid-list">
+                    ${item.doList.map(step => `<li>${esc(step)}</li>`).join('')}
+                  </ul>
+                </div>
+                <div class="aid-dont">
+                  <h4 style="color:#B91C1C; margin-bottom:8px;">✖ ${esc(t('dontTitle'))}</h4>
+                  <ul class="aid-list">
+                    ${item.dontList.map(step => `<li>${esc(step)}</li>`).join('')}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+
+          ${renderDisclaimerBanner(true)}
+        `;
+      }
+
+      /* =====================================================================
+         16. PHÂN HỆ 2: GIAO DIỆN NGƯỜI DÂN (MOBILE SIÊU GỌN – CHỈ DỮ LIỆU CÁ NHÂN)
+         ===================================================================== */
+      function renderCitizenWorkspace() {
+        const user = state.currentUser;
+        const allowedIds = user.familyIds || [user.citizenId];
+        if (!allowedIds.includes(state.activeCitizenId)) {
+          state.activeCitizenId = allowedIds[0];
+        }
+        const citizen = state.db.citizens.find(c => c.id === state.activeCitizenId);
+        if (!citizen) return '<div class="banner banner-red">Không tìm thấy hồ sơ cá nhân.</div>';
+
+        const familySwitcher = allowedIds.length > 1
+          ? `
+            <div class="panel-subtle flex-row" style="margin-bottom:14px;">
+              <strong>👨‍👩‍👦 Thành viên gia đình:</strong>
+              ${allowedIds.map(fid => {
+                const fc = state.db.citizens.find(x => x.id === fid);
+                if (!fc) return '';
+                const active = fid === citizen.id;
+                return `<button type="button" class="btn btn-sm ${active ? 'btn-primary' : ''}" onclick="app.switchFamilyMember('${fid}')">${esc(fc.name)}</button>`;
+              }).join('')}
+            </div>
+          `
+          : '';
+
+        const tabBar = `
+          <div class="nav-tabs" role="tablist">
+            <button type="button" class="nav-tab ${state.citizenTab === 'profile' ? 'active' : ''}" onclick="app.setCitizenTab('profile')">🪪 ${esc(t('tabProfile'))}</button>
+            <button type="button" class="nav-tab ${state.citizenTab === 'vitals' ? 'active' : ''}" onclick="app.setCitizenTab('vitals')">❤️ ${esc(t('tabVitals'))}</button>
+            <button type="button" class="nav-tab ${state.citizenTab === 'meds' ? 'active' : ''}" onclick="app.setCitizenTab('meds')">💊 ${esc(t('tabMeds'))}</button>
+            <button type="button" class="nav-tab ${state.citizenTab === 'screening' ? 'active' : ''}" onclick="app.setCitizenTab('screening')">🩺 ${esc(t('tabScreening'))}</button>
+            <button type="button" class="nav-tab ${state.citizenTab === 'first-aid' ? 'active' : ''}" onclick="app.setCitizenTab('first-aid')">🩹 ${esc(t('tabFirstAid'))}</button>
+          </div>
+        `;
+
+        let tabContent = '';
+        if (state.citizenTab === 'profile') tabContent = renderCitizenProfileTab(citizen);
+        else if (state.citizenTab === 'vitals') tabContent = renderCitizenVitalsTab(citizen);
+        else if (state.citizenTab === 'meds') tabContent = renderCitizenMedsTab(citizen);
+        else if (state.citizenTab === 'screening') tabContent = renderCitizenScreeningTab(citizen);
+        else if (state.citizenTab === 'first-aid') tabContent = renderFirstAidContent(false);
+
+        return `
+          <!-- THANH KHẨN CẤP LUÔN NỔI BẬT Ở ĐẦU MÀN HÌNH NGƯỜI DÂN -->
+          <div class="emergency-strip">
+            <a href="tel:115" class="btn btn-danger btn-lg">📞 ${esc(t('call115'))}</a>
+            <a href="tel:0235388115" class="btn btn-blue btn-lg">🏥 ${esc(t('callStation'))}</a>
+            <button type="button" class="btn btn-warning btn-lg" onclick="app.setCitizenTab('first-aid')">🩹 ${esc(t('firstAidBtn'))}</button>
+          </div>
+
+          ${familySwitcher}
+          ${tabBar}
+          ${tabContent}
+        `;
+      }
+
+      function renderCitizenProfileTab(c) {
+        const latest = getLatestVital(c);
+        const level = getRiskLevel(c);
+        return `
+          <div class="grid grid-2">
+            <div class="panel-strong">
+              <div class="flex-between" style="margin-bottom:10px;">
+                <h2 style="margin:0;">Hồ sơ Sức khỏe Số</h2>
+                ${renderRiskBadge(level)}
+              </div>
+              <p><strong>Họ và tên:</strong> ${esc(c.name)} (${esc(c.gender)}, sinh năm ${esc(c.birthYear)})</p>
+              <p><strong>Địa chỉ thôn/bản:</strong> ${esc(c.village)}</p>
+              <p><strong>CCCD:</strong> ${esc(c.cccd)} • <strong>SĐT:</strong> ${esc(c.phone)}</p>
+              <p><strong>Nhóm ưu tiên:</strong>
+                ${c.priorities.length ? c.priorities.map(p => `<span class="badge badge-neutral" style="margin-right:4px;">${esc(p)}</span>`).join('') : 'Chưa gắn nhóm ưu tiên'}
+              </p>
+              <p style="margin-bottom:0;"><strong>Tiền sử bệnh & dịch tễ:</strong> ${esc(c.epiHistory || 'Chưa ghi nhận')}</p>
+            </div>
+
+            <div class="panel-strong" style="text-align:center;">
+              <h2>Mã QR Sức khỏe Cá nhân</h2>
+              <p style="font-size:0.95rem;">Xuất trình mã này khi khám tại Trạm Y tế xã hoặc chuyển lên Bệnh viện huyện/thành phố để bác sĩ xem liền mạch hồ sơ.</p>
+              ${renderQRCodeSVG(c.qrCode, 172)}
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Chỉ số sinh tồn gần nhất ${latest ? `(${esc(latest.date)})` : ''}</h3>
+            ${latest ? `
+              <div class="grid grid-3">
+                <div class="panel-subtle" style="margin:0;"><strong>❤️ Huyết áp:</strong><br><span style="font-size:1.3rem;font-weight:800;">${latest.sys}/${latest.dia} mmHg</span></div>
+                <div class="panel-subtle" style="margin:0;"><strong>💓 Nhịp tim:</strong><br><span style="font-size:1.3rem;font-weight:800;">${latest.hr} lần/phút</span></div>
+                <div class="panel-subtle" style="margin:0;"><strong>🌡️ Nhiệt độ:</strong><br><span style="font-size:1.3rem;font-weight:800;">${latest.temp} °C</span></div>
+                <div class="panel-subtle" style="margin:0;"><strong>🫁 SpO2:</strong><br><span style="font-size:1.3rem;font-weight:800;">${latest.spo2} %</span></div>
+                <div class="panel-subtle" style="margin:0;"><strong>🩸 Đường huyết:</strong><br><span style="font-size:1.3rem;font-weight:800;">${latest.glucose} mmol/L</span></div>
+                <div class="panel-subtle" style="margin:0;"><strong>⚖️ BMI:</strong><br><span style="font-size:1.3rem;font-weight:800;">${latest.bmi}</span></div>
+              </div>
+            ` : '<p>Chưa có lượt đo nào. Hãy chuyển sang mục "Nhập 6 chỉ số".</p>'}
+          </div>
+
+          <div class="panel">
+            <h3>Diễn biến Huyết áp & Đường huyết theo thời gian</h3>
+            ${renderVitalsTrendSVG(c.vitalsHistory)}
+          </div>
+        `;
+      }
+
+      function renderCitizenVitalsTab(c) {
+        const latest = getLatestVital(c) || { sys: 120, dia: 80, hr: 75, temp: 36.7, spo2: 98, glucose: 5.5, bmi: 22.0 };
+        const resultBlock = state.lastVitalsResult ? renderVitalsEvaluationBox(state.lastVitalsResult) : '';
+
+        return `
+          ${resultBlock}
+          <div class="panel-strong">
+            <h2>❤️ Nhập nhanh 6 Chỉ số Sinh tồn</h2>
+            <p>Bấm nút <strong>−</strong> hoặc <strong>+</strong> cỡ lớn để điều chỉnh nhanh, không cần gõ phím nhiều. Hệ thống tự phân loại <strong>Vàng – Cam – Đỏ</strong> ngay khi lưu.</p>
+
+            <form id="citizen-vitals-form" onsubmit="app.submitCitizenVitals(event, '${c.id}')">
+              <div class="grid grid-2">
+                <div class="form-group">
+                  <label class="form-label">❤️ Huyết áp Tâm thu (Số trên – mmHg)</label>
+                  <div class="stepper-box">
+                    <button type="button" class="stepper-btn" onclick="app.stepVal('v-sys', -2, 60, 260)">−</button>
+                    <input id="v-sys" name="sys" type="number" class="form-control stepper-input" value="${latest.sys}" min="60" max="260" step="1" required>
+                    <button type="button" class="stepper-btn" onclick="app.stepVal('v-sys', 2, 60, 260)">+</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">❤️ Huyết áp Tâm trương (Số dưới – mmHg)</label>
+                  <div class="stepper-box">
+                    <button type="button" class="stepper-btn" onclick="app.stepVal('v-dia', -2, 40, 160)">−</button>
+                    <input id="v-dia" name="dia" type="number" class="form-control stepper-input" value="${latest.dia}" min="40" max="160" step="1" required>
+                    <button type="button" class="stepper-btn" onclick="app.stepVal('v-dia', 2, 40, 160)">+</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">💓 ${esc(t('lblHr'))}</label>
+                  <div class="stepper-box">
+                    <button type="button" class="stepper-btn" onclick="app.stepVal('v-hr', -2, 30, 220)">−</button>
+                    <input id="v-hr" name="hr" type="number" class="form-control stepper-input" value="${latest.hr}" min="30" max="220" step="1" required>
+                    <button type="button" class="stepper-btn" onclick="app.stepVal('v-hr', 2, 30, 220)">+</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">🌡️ ${esc(t('lblTemp'))}</label>
+                  <div class="stepper-box">
+                    <button type="button" class="stepper-btn" onclick="app.stepVal('v-temp', -0.1, 34, 42.5, 1)">−</button>
+                    <input id="v-temp" name="temp" type="number" class="form-control stepper-input" value="${latest.temp}" min="34" max="42.5" step="0.1" required>
+                    <button type="button" class="stepper-btn" onclick="app.stepVal('v-temp', 0.1, 34, 42.5, 1)">+</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">🫁 ${esc(t('lblSpo2'))}</label>
+                  <div class="stepper-box">
+                    <button type="button" class="stepper-btn" onclick="app.stepVal('v-spo2', -1, 60, 100)">−</button>
+                    <input id="v-spo2" name="spo2" type="number" class="form-control stepper-input" value="${latest.spo2}" min="60" max="100" step="1" required>
+                    <button type="button" class="stepper-btn" onclick="app.stepVal('v-spo2', 1, 60, 100)">+</button>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">🩸 ${esc(t('lblGlucose'))}</label>
+                  <div class="stepper-box">
+                    <button type="button" class="stepper-btn" onclick="app.stepVal('v-glu', -0.2, 1.5, 35, 1)">−</button>
+                    <input id="v-glu" name="glucose" type="number" class="form-control stepper-input" value="${latest.glucose}" min="1.5" max="35" step="0.1" required>
+                    <button type="button" class="stepper-btn" onclick="app.stepVal('v-glu', 0.2, 1.5, 35, 1)">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tính BMI tự động hoặc chỉnh trực tiếp -->
+              <div class="panel-subtle">
+                <div class="grid grid-3">
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label" for="v-height">Chiều cao (cm – tùy chọn)</label>
+                    <input id="v-height" type="number" class="form-control" placeholder="VD: 162" oninput="app.calcBmi('v-height','v-weight','v-bmi')">
+                  </div>
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label" for="v-weight">Cân nặng (kg – tùy chọn)</label>
+                    <input id="v-weight" type="number" class="form-control" placeholder="VD: 58" oninput="app.calcBmi('v-height','v-weight','v-bmi')">
+                  </div>
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label" for="v-bmi">⚖️ ${esc(t('lblBmi'))}</label>
+                    <input id="v-bmi" name="bmi" type="number" class="form-control stepper-input" value="${latest.bmi}" min="10" max="50" step="0.1" required>
+                  </div>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg btn-block">
+                ✔ ${esc(t('saveVitals'))}
+              </button>
+            </form>
+          </div>
+        `;
+      }
+
+      function renderVitalsEvaluationBox(evalRes) {
+        const clsMap = { red: 'banner-red', orange: 'banner-orange', yellow: 'banner-yellow', green: 'banner-green' };
+        return `
+          <div class="banner ${clsMap[evalRes.level]}">
+            <div class="flex-between" style="margin-bottom:8px;">
+              <strong style="font-size:1.15rem;">KẾT QUẢ ĐÁNH GIÁ: ${esc(evalRes.label)}</strong>
+            </div>
+            <ul style="margin-bottom:8px; padding-left:20px;">
+              ${evalRes.reasons.map(r => `<li><strong>${esc(r)}</strong></li>`).join('')}
+            </ul>
+            <p style="margin-bottom:8px;"><strong>Khuyến nghị xử trí:</strong> ${esc(evalRes.advice)}</p>
+            ${evalRes.level === 'red' ? `
+              <div class="flex-row" style="margin-top:8px;">
+                <a href="tel:115" class="btn btn-danger">📞 Gọi khẩn cấp 115 ngay</a>
+                <a href="tel:0235388115" class="btn btn-blue">🏥 Gọi Trạm Y tế xã</a>
+              </div>
+            ` : ''}
+          </div>
+          ${renderDisclaimerBanner(true)}
+        `;
+      }
+
+      function renderCitizenMedsTab(c) {
+        return `
+          <div class="panel-strong">
+            <h2>💊 Lịch uống thuốc hằng ngày (Đánh dấu 1 chạm)</h2>
+            <p>Bấm vào nút lớn bên dưới mỗi khi đã uống thuốc để bác sĩ Trạm Y tế xã theo dõi mức độ tuân thủ.</p>
+            ${c.meds.length === 0 ? '<p>Hiện chưa có đơn thuốc định kỳ nào.</p>' : c.meds.map(m => `
+              <div class="panel-subtle flex-between">
+                <div>
+                  <div style="font-size:1.1rem; font-weight:800;">💊 ${esc(m.name)}</div>
+                  <div>Lịch uống: <strong>${esc(m.schedule)}</strong></div>
+                  <div style="font-size:0.9rem; color:#4A4A4A;">Lần uống gần nhất: ${esc(m.lastTaken || 'Chưa có')}</div>
+                </div>
+                <button type="button"
+                  class="btn btn-lg ${m.takenToday ? 'btn-primary' : 'btn-blue'}"
+                  onclick="app.toggleMedTaken('${c.id}', '${m.id}')">
+                  ${m.takenToday ? `✔ ${esc(t('takenDone'))}` : `👉 ${esc(t('markTaken'))}`}
+                </button>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="panel">
+            <h2>📅 Lịch đo chỉ số định kỳ & Tái khám</h2>
+            ${c.reminders.length === 0 ? '<p>Chưa có lịch hẹn tái khám mới.</p>' : c.reminders.map(r => `
+              <div class="panel-subtle flex-between" style="margin-bottom:10px;">
+                <div><strong>📌 ${esc(r.title)}</strong></div>
+                <span class="badge badge-neutral">⏰ ${esc(r.due)}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      function renderCitizenScreeningTab(c) {
+        const res = state.lastScreeningResult;
+        return `
+          ${res ? `
+            <div class="banner ${res.level === 'high' ? 'banner-red' : (res.level === 'medium' ? 'banner-orange' : 'banner-green')}">
+              <strong style="font-size:1.1rem;">KẾT QUẢ SÀNG LỌC BỆNH ĐẶC THÙ (${esc(c.village)}): ${esc(res.title)}</strong>
+              <p style="margin-top:6px;">${esc(res.advice)}</p>
+            </div>
+            ${renderDisclaimerBanner(true)}
+          ` : ''}
+
+          <div class="panel-strong">
+            <h2>🩺 Sàng lọc nhanh Bệnh đặc thù vùng cao</h2>
+            <p>Đánh dấu vào các triệu chứng đang gặp (nếu có). Các bệnh truyền nhiễm sẽ tự động gắn địa chỉ <strong>${esc(c.village)}</strong> giúp Trạm Y tế khoanh vùng dịch theo mùa.</p>
+            <form onsubmit="app.submitCitizenScreening(event, '${c.id}')">
+              ${SCREENING_GROUPS.map(grp => `
+                <h3 style="margin-top:14px;">${esc(grp.title)}</h3>
+                ${grp.items.map(it => `
+                  <label class="check-item">
+                    <input type="checkbox" name="symptom" value="${esc(it.disease)}" onchange="this.parentElement.classList.toggle('checked', this.checked)">
+                    ${getScreeningIconSVG(it.id)}
+                    <span><strong>${esc(it.label)}</strong></span>
+                  </label>
+                `).join('')}
+              `).join('')}
+              <div class="form-group" style="margin-top:12px;">
+                <label class="form-label" for="scr-note">Ghi chú thêm (nếu có):</label>
+                <input id="scr-note" name="note" type="text" class="form-control" placeholder="VD: Bị sốt từ hôm qua, nhà gần suối...">
+              </div>
+              <button type="submit" class="btn btn-primary btn-lg btn-block">
+                ✔ Hoàn tất sàng lọc & Lưu hồ sơ
+              </button>
+            </form>
+          </div>
+        `;
+      }
+
+      /* =====================================================================
+         17. PHÂN HỆ 3: BẢNG ĐIỀU KHIỂN CÁN BỘ Y TẾ XÃ 
+         ===================================================================== */
+      function renderStaffWorkspace() {
+        const redCases = state.db.citizens.filter(c => getRiskLevel(c) === 'red');
+        const unackRed = redCases.filter(c => !c.redAcknowledged);
+
+        const redStrip = redCases.length > 0 ? `
+          <div class="banner banner-red-solid" role="alert">
+            <div>
+              <strong style="font-size:1.12rem;">🚨 CẢNH BÁO KHẨN MỨC ĐỎ TRÊN ĐỊA BÀN: ${redCases.length} CA (${unackRed.length} ca chưa xác nhận tiếp nhận)</strong>
+              <div style="margin-top:6px;">
+                ${redCases.map(rc => {
+                  const lv = getLatestVital(rc);
+                  return `
+                    <div style="margin-top:6px; padding-top:6px; border-top:1px solid rgba(255,255,255,0.4);" class="flex-between">
+                      <span>• <strong>${esc(rc.name)}</strong> (${esc(rc.village)}) – HA: ${lv.sys}/${lv.dia}, SpO2: ${lv.spo2}%, Nhiệt độ: ${lv.temp}°C, ĐH: ${lv.glucose}</span>
+                      <span class="flex-row">
+                        <button type="button" class="btn btn-sm" onclick="app.openStaffCitizenModal('${rc.id}')">Xem hồ sơ</button>
+                        ${!rc.redAcknowledged
+                          ? `<button type="button" class="btn btn-sm" onclick="app.acknowledgeRed('${rc.id}')">✔ Xác nhận đã tiếp nhận</button>`
+                          : `<span class="badge badge-neutral">Đã tiếp nhận</span>`
+                        }
+                      </span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        ` : '';
+
+        return `
+          ${redStrip}
+
+          <div class="nav-tabs" role="tablist">
+            <button type="button" class="nav-tab ${state.staffTab === 'triage' ? 'active' : ''}" onclick="app.setStaffTab('triage')">🚨 1. Phân loại nguy cơ</button>
+            <button type="button" class="nav-tab ${state.staffTab === 'outbreaks' ? 'active' : ''}" onclick="app.setStaffTab('outbreaks')">🦟 2. Ổ dịch theo mùa</button>
+            <button type="button" class="nav-tab ${state.staffTab === 'telemedicine' ? 'active' : ''}" onclick="app.setStaffTab('telemedicine')">🩺 3. Hội chẩn trực tuyến</button>
+            <button type="button" class="nav-tab ${state.staffTab === 'referral' ? 'active' : ''}" onclick="app.setStaffTab('referral')">📄 4. Chuyển tuyến & QR</button>
+            <button type="button" class="nav-tab ${state.staffTab === 'analytics' ? 'active' : ''}" onclick="app.setStaffTab('analytics')">📊 5. Thống kê Pilot</button>
+          </div>
+
+          ${state.staffTab === 'triage' ? renderStaffTriageTab() : ''}
+          ${state.staffTab === 'outbreaks' ? renderStaffOutbreaksTab() : ''}
+          ${state.staffTab === 'telemedicine' ? renderStaffTelemedicineTab() : ''}
+          ${state.staffTab === 'referral' ? renderStaffReferralTab() : ''}
+          ${state.staffTab === 'analytics' ? renderStaffAnalyticsTab() : ''}
+        `;
+      }
+
+      /* --- TAB 1: BẢNG PHÂN LOẠI NGUY CƠ (VÀNG – CAM – ĐỎ) --- */
+      function renderStaffTriageTab() {
+        const citizens = state.db.citizens;
+        const counts = { red: 0, orange: 0, yellow: 0, green: 0 };
+        citizens.forEach(c => { counts[getRiskLevel(c)]++; });
+
+        const q = (state.staffFilterQuery || '').toLowerCase();
+        const filtered = citizens
+          .filter(c => {
+            const r = getRiskLevel(c);
+            const okRisk = state.staffFilterRisk === 'all' || r === state.staffFilterRisk;
+            const okVil = state.staffFilterVillage === 'all' || c.village === state.staffFilterVillage;
+            const okPri = state.staffFilterPriority === 'all' || c.priorities.includes(state.staffFilterPriority);
+            const okQ = !q || c.name.toLowerCase().includes(q) || c.qrCode.toLowerCase().includes(q) || c.cccd.toLowerCase().includes(q);
+            return okRisk && okVil && okPri && okQ;
+          })
+          .sort((a, b) => {
+            const weight = { red: 4, orange: 3, yellow: 2, green: 1 };
+            return weight[getRiskLevel(b)] - weight[getRiskLevel(a)];
+          });
+
+        return `
+          <!-- Bộ đếm 4 mức cảnh báo -->
+          <div class="grid grid-4" style="margin-bottom:16px;">
+            <div class="panel" style="border:2px solid var(--red); margin:0;">
+              <div class="kpi-label" style="color:var(--red);">MỨC ĐỎ – KHẨN CẤP</div>
+              <div class="kpi-value" style="color:var(--red);">${counts.red} ca</div>
+            </div>
+            <div class="panel" style="border:2px solid var(--orange); margin:0;">
+              <div class="kpi-label" style="color:var(--orange);">MỨC CAM – NGUY CƠ CAO</div>
+              <div class="kpi-value" style="color:var(--orange);">${counts.orange} ca</div>
+            </div>
+            <div class="panel" style="border:2px solid var(--yellow-border); background-color:var(--yellow-bg); margin:0;">
+              <div class="kpi-label" style="color:var(--yellow-text);">MỨC VÀNG – THEO DÕI</div>
+              <div class="kpi-value" style="color:var(--yellow-text);">${counts.yellow} ca</div>
+            </div>
+            <div class="panel" style="border:2px solid var(--green); margin:0;">
+              <div class="kpi-label" style="color:var(--green);">MỨC XANH – ỔN ĐỊNH</div>
+              <div class="kpi-value" style="color:var(--green);">${counts.green} ca</div>
+            </div>
+          </div>
+
+          <div class="flex-between" style="margin-bottom:12px;">
+            <h2 style="margin:0;">Danh sách quản lý toàn địa bàn (${filtered.length}/${citizens.length} hồ sơ)</h2>
+            <button type="button" class="btn btn-primary btn-sm" onclick="app.toggleStaffAssistedForm()">
+              ${state.staffShowAssistedForm ? '✕ Đóng khung nhập tại trạm' : '➕ Nhập hộ / Tạo hồ sơ tại Trạm'}
+            </button>
+          </div>
+
+          ${state.staffShowAssistedForm ? `
+            <div class="panel-strong">
+              <h3>Nhập nhanh chỉ số tại Trạm Y tế xã </h3>
+              <form onsubmit="app.submitStaffQuickVitals(event)">
+                <div class="grid grid-4">
+                  <div class="form-group">
+                    <label class="form-label">Chọn người dân</label>
+                    <select name="citizenId" class="form-control">
+                      ${citizens.map(c => `<option value="${c.id}">${esc(c.name)} (${esc(c.village)})</option>`).join('')}
+                    </select>
+                  </div>
+                  <div class="form-group"><label class="form-label">HA Tâm thu</label><input name="sys" type="number" class="form-control" value="130" required></div>
+                  <div class="form-group"><label class="form-label">HA Tâm trương</label><input name="dia" type="number" class="form-control" value="82" required></div>
+                  <div class="form-group"><label class="form-label">Nhịp tim</label><input name="hr" type="number" class="form-control" value="78" required></div>
+                  <div class="form-group"><label class="form-label">Nhiệt độ (°C)</label><input name="temp" type="number" step="0.1" class="form-control" value="36.8" required></div>
+                  <div class="form-group"><label class="form-label">SpO2 (%)</label><input name="spo2" type="number" class="form-control" value="98" required></div>
+                  <div class="form-group"><label class="form-label">Đường huyết</label><input name="glucose" type="number" step="0.1" class="form-control" value="5.6" required></div>
+                  <div class="form-group"><label class="form-label">BMI</label><input name="bmi" type="number" step="0.1" class="form-control" value="22.0" required></div>
+                </div>
+                <button type="submit" class="btn btn-primary">✔ Lưu chỉ số & Cập nhật phân tầng</button>
+              </form>
+            </div>
+          ` : ''}
+
+          <!-- Bộ lọc toàn địa bàn -->
+          <div class="panel-subtle">
+            <div class="grid grid-4">
+              <div>
+                <label class="form-label" for="sf-risk">Mức nguy cơ</label>
+                <select id="sf-risk" class="form-control" onchange="app.setStaffFilter('risk', this.value)">
+                  <option value="all" ${state.staffFilterRisk === 'all' ? 'selected' : ''}>Tất cả mức</option>
+                  <option value="red" ${state.staffFilterRisk === 'red' ? 'selected' : ''}>Mức Đỏ – Khẩn cấp</option>
+                  <option value="orange" ${state.staffFilterRisk === 'orange' ? 'selected' : ''}>Mức Cam – Nguy cơ cao</option>
+                  <option value="yellow" ${state.staffFilterRisk === 'yellow' ? 'selected' : ''}>Mức Vàng – Theo dõi</option>
+                  <option value="green" ${state.staffFilterRisk === 'green' ? 'selected' : ''}>Mức Xanh – Ổn định</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label" for="sf-vil">Thôn / Bản</label>
+                <select id="sf-vil" class="form-control" onchange="app.setStaffFilter('village', this.value)">
+                  <option value="all">Tất cả thôn</option>
+                  ${VILLAGES.map(v => `<option value="${esc(v.name)}" ${state.staffFilterVillage === v.name ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="form-label" for="sf-pri">Nhóm ưu tiên</label>
+                <select id="sf-pri" class="form-control" onchange="app.setStaffFilter('priority', this.value)">
+                  <option value="all">Tất cả nhóm</option>
+                  ${PRIORITY_OPTIONS.map(p => `<option value="${esc(p)}" ${state.staffFilterPriority === p ? 'selected' : ''}>${esc(p)}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="form-label" for="sf-q">Tìm tên / CCCD / QR</label>
+                <input id="sf-q" type="text" class="form-control" value="${esc(state.staffFilterQuery)}" placeholder="Nhập từ khóa..." oninput="app.setStaffFilter('query', this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Mức cảnh báo</th>
+                  <th>Họ tên & Định danh (Đầy đủ)</th>
+                  <th>Thôn / Nhóm ưu tiên</th>
+                  <th>6 Chỉ số gần nhất</th>
+                  <th>Thao tác</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filtered.map(c => {
+                  const lv = getLatestVital(c);
+                  return `
+                    <tr>
+                      <td>${renderRiskBadge(getRiskLevel(c))}</td>
+                      <td>
+                        <strong>${esc(c.name)}</strong> (${esc(c.gender)}, ${esc(c.birthYear)})<br>
+                        CCCD: <code>${esc(c.cccd)}</code> • SĐT: <code>${esc(c.phone)}</code><br>
+                        Mã QR: <code>${esc(c.qrCode)}</code>
+                      </td>
+                      <td>
+                        <strong>${esc(c.village)}</strong><br>
+                        ${c.priorities.map(p => `<span class="badge badge-neutral" style="margin:2px 2px 0 0;">${esc(p)}</span>`).join('') || 'Thường'}
+                      </td>
+                      <td>
+                        ${lv ? `
+                          HA: <strong>${lv.sys}/${lv.dia}</strong> • NT: ${lv.hr}<br>
+                          T°: ${lv.temp}°C • SpO2: <strong>${lv.spo2}%</strong><br>
+                          ĐH: ${lv.glucose} • BMI: ${lv.bmi}<br>
+                          <span style="font-size:0.85rem;color:#4A4A4A;">${esc(lv.date)} (${esc(lv.enteredBy)})</span>
+                        ` : 'Chưa đo'}
+                      </td>
+                      <td>
+                        <div class="flex-row">
+                          <button type="button" class="btn btn-blue btn-sm" onclick="app.openStaffCitizenModal('${c.id}')">Hồ sơ & Biểu đồ</button>
+                          <button type="button" class="btn btn-sm" onclick="app.jumpToReferral('${c.id}')">Chuyển tuyến</button>
+                        </div>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      /* --- TAB 2: QUẢN LÝ Ổ DỊCH THEO MÙA & TIỀN SỬ DỊCH TỄ --- */
+      function renderStaffOutbreaksTab() {
+        const obs = state.db.outbreaks;
+        const totalCases = obs.reduce((s, o) => s + Number(o.cases || 0), 0);
+        const activeZones = obs.filter(o => o.status !== 'Đã kiểm soát').length;
+
+        return `
+          <div class="grid grid-3" style="margin-bottom:16px;">
+            <div class="panel" style="margin:0;">
+              <div class="kpi-label">TỔNG SỐ CA NGHI NHIỄM / DỊCH MÙA</div>
+              <div class="kpi-value">${totalCases} ca</div>
+            </div>
+            <div class="panel" style="border:2px solid var(--orange); margin:0;">
+              <div class="kpi-label" style="color:var(--orange);">Ổ DỊCH ĐANG THEO DÕI / KHOANH VÙNG</div>
+              <div class="kpi-value" style="color:var(--orange);">${activeZones} điểm</div>
+            </div>
+            <div class="panel" style="border:2px solid var(--green); margin:0;">
+              <div class="kpi-label" style="color:var(--green);">ĐIỂM DỊCH ĐÃ KIỂM SOÁT</div>
+              <div class="kpi-value" style="color:var(--green);">${obs.length - activeZones} điểm</div>
+            </div>
+          </div>
+
+          <div class="panel-strong">
+            <h2>➕ Ghi nhận Ca nghi nhiễm / Điểm dịch mới theo Thôn bản</h2>
+            <form onsubmit="app.submitNewOutbreak(event)">
+              <div class="grid grid-4">
+                <div class="form-group">
+                  <label class="form-label">Thôn / Bản *</label>
+                  <select name="village" class="form-control">
+                    ${VILLAGES.map(v => `<option value="${esc(v.name)}">${esc(v.name)}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Nhóm bệnh đặc thù *</label>
+                  <select name="disease" class="form-control">
+                    <option value="Sốt xuất huyết">Sốt xuất huyết</option>
+                    <option value="Sốt rét">Sốt rét</option>
+                    <option value="Viêm phổi / Cúm mùa">Viêm phổi / Cúm mùa</option>
+                    <option value="Tiêu hóa do nguồn nước">Tiêu hóa do nguồn nước</option>
+                    <option value="Ký sinh trùng / Ngoài da">Ký sinh trùng / Ngoài da</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Số ca ghi nhận *</label>
+                  <input name="cases" type="number" class="form-control" min="1" max="500" value="1" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Trạng thái xử lý</label>
+                  <select name="status" class="form-control">
+                    <option value="Đang theo dõi">Đang theo dõi</option>
+                    <option value="Đang khoanh vùng">Đang khoanh vùng</option>
+                    <option value="Đã kiểm soát">Đã kiểm soát</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Yếu tố dịch tễ & Biện pháp khoanh vùng</label>
+                <input name="note" type="text" class="form-control" placeholder="VD: Cụm dân cư gần suối, đã cấp Cloramin B và phát quang bụi rậm...">
+              </div>
+              <button type="submit" class="btn btn-primary">✔ Lưu ghi nhận dịch tễ</button>
+            </form>
+          </div>
+
+          <h2>Danh sách giám sát Ổ dịch theo mùa</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Ngày</th>
+                  <th>Thôn / Bản</th>
+                  <th>Bệnh lý đặc thù</th>
+                  <th>Số ca</th>
+                  <th>Mô tả dịch tễ</th>
+                  <th>Cập nhật trạng thái</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${obs.map(o => `
+                  <tr>
+                    <td>${esc(o.date)}</td>
+                    <td><strong>${esc(o.village)}</strong></td>
+                    <td><strong>${esc(o.disease)}</strong></td>
+                    <td><strong>${esc(o.cases)}</strong></td>
+                    <td>${esc(o.note)}</td>
+                    <td>
+                      <select class="form-control" style="min-width:170px;" onchange="app.updateOutbreakStatus('${o.id}', this.value)">
+                        <option value="Đang theo dõi" ${o.status === 'Đang theo dõi' ? 'selected' : ''}>Đang theo dõi</option>
+                        <option value="Đang khoanh vùng" ${o.status === 'Đang khoanh vùng' ? 'selected' : ''}>Đang khoanh vùng</option>
+                        <option value="Đã kiểm soát" ${o.status === 'Đã kiểm soát' ? 'selected' : ''}>Đã kiểm soát</option>
+                      </select>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      /* --- TAB 3: PHÒNG HỘI CHẨN TRỰC TUYẾN (TELEMEDICINE LITE) --- */
+      function renderStaffTelemedicineTab() {
+        const tickets = state.db.telemedicine;
+        return `
+          <div class="panel-strong">
+            <h2>🩺 Tạo Phiếu Hội chẩn Trực tuyến gửi Bác sĩ Tuyến trên</h2>
+            <p>Hệ thống tự động trích xuất chuỗi chỉ số sinh tồn mới nhất và tiền sử bệnh của bệnh nhân để gửi nhanh cho chuyên gia tuyến huyện/thành phố.</p>
+            <form onsubmit="app.submitTelemedicine(event)">
+              <div class="grid grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="tele-patient">Chọn bệnh nhân cần hội chẩn *</label>
+                  <select id="tele-patient" name="citizenId" class="form-control" onchange="app.previewTelePatient(this.value)">
+                    ${state.db.citizens.map(c => `<option value="${c.id}">${esc(c.name)} – ${esc(c.village)} (${getRiskLevel(c).toUpperCase()})</option>`).join('')}
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="tele-img">Đính kèm ảnh tổn thương / phim chụp (tùy chọn)</label>
+                  <input id="tele-img" type="file" accept="image/*" class="form-control" onchange="app.handleTeleImageUpload(this)">
+                  <div id="tele-img-preview-wrap">
+                    ${state.teleImageData ? `<img src="${state.teleImageData}" alt="Ảnh tổn thương đính kèm" class="lesion-preview">` : ''}
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="tele-symptoms">Diễn biến lâm sàng & Câu hỏi xin ý kiến tuyến trên *</label>
+                <textarea id="tele-symptoms" name="symptoms" class="form-control" placeholder="Mô tả triệu chứng hiện tại, thuốc đã xử trí tại trạm, câu hỏi chuyên môn..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-blue btn-lg">📤 Gửi phiếu hội chẩn lên tuyến trên</button>
+            </form>
+          </div>
+
+          <h2>Danh sách Phiếu Hội chẩn (${tickets.length})</h2>
+          ${tickets.map(tk => `
+            <div class="panel-strong">
+              <div class="flex-between" style="margin-bottom:8px;">
+                <div>
+                  <strong>Mã phiếu: ${esc(tk.id)}</strong> • Bệnh nhân: <strong>${esc(tk.citizenName)}</strong> (${esc(tk.village)}) • ${esc(tk.date)}
+                </div>
+                <span class="badge ${tk.decision === 'Chuyển tuyến ngay' ? 'badge-red' : (tk.decision === 'Tiếp tục theo dõi tại xã' ? 'badge-green' : 'badge-yellow')}">
+                  ${esc(tk.decision)}
+                </span>
+              </div>
+              <div class="panel-subtle" style="margin-bottom:10px;">
+                <strong>Chỉ số sinh tồn trích xuất:</strong> ${esc(tk.vitalsSnap)}
+              </div>
+              <p><strong>Diễn biến lâm sàng tại xã:</strong> ${esc(tk.symptoms)}</p>
+              ${tk.imageData ? `<img src="${tk.imageData}" alt="Ảnh tổn thương lâm sàng" class="lesion-preview" style="margin-bottom:10px;">` : ''}
+
+              <div class="panel-subtle" style="margin-bottom:0;">
+                <form onsubmit="app.updateTeleDecision(event, '${tk.id}')">
+                  <div class="form-group">
+                    <label class="form-label">Phản hồi chuyên môn từ Bác sĩ tuyến trên:</label>
+                    <textarea name="specialistNote" class="form-control" style="min-height:70px;" placeholder="Nhập ý kiến phản hồi của bác sĩ tuyến trên...">${esc(tk.specialistNote)}</textarea>
+                  </div>
+                  <div class="flex-between">
+                    <div class="flex-row">
+                      <label class="form-label" style="margin:0;">Quyết định xử trí:</label>
+                      <select name="decision" class="form-control" style="width:auto; min-width:220px;">
+                        <option value="Chờ phản hồi" ${tk.decision === 'Chờ phản hồi' ? 'selected' : ''}>Chờ phản hồi tuyến trên</option>
+                        <option value="Tiếp tục theo dõi tại xã" ${tk.decision === 'Tiếp tục theo dõi tại xã' ? 'selected' : ''}>Tiếp tục theo dõi tại xã</option>
+                        <option value="Chuyển tuyến ngay" ${tk.decision === 'Chuyển tuyến ngay' ? 'selected' : ''}>Chuyển tuyến ngay</option>
+                      </select>
+                    </div>
+                    <div class="flex-row">
+                      <button type="submit" class="btn btn-primary btn-sm">✔ Lưu phản hồi & Quyết định</button>
+                      <button type="button" class="btn btn-sm" onclick="app.jumpToReferral('${tk.citizenId}')">📄 Tạo phiếu chuyển tuyến</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          `).join('')}
+        `;
+      }
+
+      /* --- TAB 4: CHUYỂN TUYẾN LIỀN MẠCH & MÃ QR --- */
+      function renderStaffReferralTab() {
+        const c = state.db.citizens.find(x => x.id === state.referralCitizenId) || state.db.citizens[0];
+        const lv = getLatestVital(c);
+        const relatedTele = state.db.telemedicine.find(t => t.citizenId === c.id);
+
+        return `
+          <div class="panel-subtle flex-between no-print">
+            <div class="flex-row">
+              <label class="form-label" for="ref-select" style="margin:0;">Chọn bệnh nhân xuất phiếu:</label>
+              <select id="ref-select" class="form-control" style="width:auto; min-width:260px;" onchange="app.setReferralCitizen(this.value)">
+                ${state.db.citizens.map(x => `<option value="${x.id}" ${x.id === c.id ? 'selected' : ''}>${esc(x.name)} – ${esc(x.village)} (${getRiskLevel(x).toUpperCase()})</option>`).join('')}
+              </select>
+            </div>
+            <button type="button" class="btn btn-blue btn-lg" onclick="window.print()">🖨️ In / Xuất Hồ Sơ Chuyển Tuyến</button>
+          </div>
+
+          <!-- MẪU PHIẾU CHUYỂN TUYẾN ĐIỆN TỬ SẠCH ĐẸP KHI IN -->
+          <div id="referral-print-area" class="panel-strong">
+            <div class="flex-between" style="border-bottom:2px solid #111111; padding-bottom:12px; margin-bottom:16px;">
+              <div>
+                <div style="font-weight:800;">SỞ Y TẾ ĐÀ NẴNG – QUẢNG NAM • TRẠM Y TẾ XÃ THÍ ĐIỂM</div>
+                <h2 style="margin:4px 0 0;">PHIẾU CHUYỂN TUYẾN ĐIỆN TỬ & TÓM TẮT HỒ SƠ</h2>
+                <div style="font-size:0.92rem;">Ngày lập: ${esc(formatNow())} • Người lập: ${esc(state.currentUser.name)}</div>
+              </div>
+              <div>
+                ${renderQRCodeSVG(c.qrCode, 118)}
+              </div>
+            </div>
+
+            <h3>1. Thông tin hành chính & Nhóm nguy cơ</h3>
+            <div class="grid grid-2" style="margin-bottom:12px;">
+              <div>
+                <p><strong>Họ và tên:</strong> ${esc(c.name)}</p>
+                <p><strong>Năm sinh / Giới tính:</strong> ${esc(c.birthYear)} / ${esc(c.gender)}</p>
+                <p><strong>Thôn / Bản:</strong> ${esc(c.village)}</p>
+              </div>
+              <div>
+                <p><strong>Số CCCD:</strong> ${esc(c.cccd)}</p>
+                <p><strong>Số điện thoại:</strong> ${esc(c.phone)}</p>
+                <p><strong>Nhóm ưu tiên:</strong> ${esc(c.priorities.join(', ') || 'Không')}</p>
+              </div>
+            </div>
+            <p><strong>Tiền sử bệnh mạn tính & dịch tễ:</strong> ${esc(c.epiHistory || 'Chưa ghi nhận')}</p>
+
+            <h3>2. Bảng 6 Chỉ số sinh tồn mới nhất & Phân tầng</h3>
+            ${lv ? `
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Thời điểm đo</th>
+                      <th>Huyết áp</th>
+                      <th>Nhịp tim</th>
+                      <th>Nhiệt độ</th>
+                      <th>SpO2</th>
+                      <th>Đường huyết</th>
+                      <th>BMI</th>
+                      <th>Mức cảnh báo</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>${esc(lv.date)}</td>
+                      <td><strong>${lv.sys}/${lv.dia} mmHg</strong></td>
+                      <td>${lv.hr} l/p</td>
+                      <td>${lv.temp} °C</td>
+                      <td><strong>${lv.spo2} %</strong></td>
+                      <td>${lv.glucose} mmol/L</td>
+                      <td>${lv.bmi}</td>
+                      <td>${renderRiskBadge(lv.level)}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            ` : '<p>Chưa có dữ liệu đo sinh tồn.</p>'}
+
+            <h3>3. Thuốc đang sử dụng</h3>
+            ${c.meds.length ? `
+              <ul>
+                ${c.meds.map(m => `<li><strong>${esc(m.name)}</strong> – ${esc(m.schedule)} (Trạng thái hôm nay: ${m.takenToday ? 'Đã uống' : 'Chưa uống'})</li>`).join('')}
+              </ul>
+            ` : '<p>Không có thuốc duy trì định kỳ.</p>'}
+
+            <h3>4. Tóm tắt Hội chẩn tuyến trên</h3>
+            ${relatedTele ? `
+              <div class="panel-subtle">
+                <p><strong>Mã phiếu hội chẩn:</strong> ${esc(relatedTele.id)} (${esc(relatedTele.date)}) • <strong>Quyết định:</strong> ${esc(relatedTele.decision)}</p>
+                <p><strong>Diễn biến lâm sàng:</strong> ${esc(relatedTele.symptoms)}</p>
+                <p style="margin-bottom:0;"><strong>Ý kiến chuyên gia tuyến trên:</strong> ${esc(relatedTele.specialistNote || 'Đang chờ phản hồi')}</p>
+              </div>
+            ` : '<p>Chưa có phiếu hội chẩn trước đó.</p>'}
+
+            <div class="grid grid-2" style="margin-top:24px; text-align:center;">
+              <div><strong>Xác nhận người bệnh / Người nhà</strong><br><br><br><em>(Ký, ghi rõ họ tên)</em></div>
+              <div><strong>Trưởng Trạm Y tế xã</strong><br><em>${esc(state.currentUser.name)}</em><br><br><em>(Ký tên, đóng dấu)</em></div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* --- TAB 5: THỐNG KÊ & QUẢN TRỊ PILOT (ANALYTICS) --- */
+      function renderStaffAnalyticsTab() {
+        const citizens = state.db.citizens;
+        const totalTargetRiskPop = VILLAGES.reduce((s, v) => s + v.riskTargetPop, 0);
+        const digitizedTotal = state.db.pilotBaselineDigitized + citizens.length;
+        const coveragePct = Math.min(100, Math.round((digitizedTotal / totalTargetRiskPop) * 100));
+
+        const totalUpdates = state.db.pilotTotalUpdatesBase + citizens.reduce((s, c) => s + c.vitalsHistory.length, 0);
+        const highRiskList = citizens.filter(c => ['red', 'orange'].includes(getRiskLevel(c)));
+        const ackedHighRisk = highRiskList.filter(c => getRiskLevel(c) === 'orange' || c.redAcknowledged).length;
+
+        return `
+          <h2>📊 Bảng Thống Kê</h2>
+
+          <div class="grid grid-4" style="margin-bottom:16px;">
+            <div class="panel-strong" style="margin:0;">
+              <div class="kpi-label">TỶ LỆ TIẾP CẬN NHÓM NGUY CƠ</div>
+              <div class="kpi-value" style="color:var(--primary);">${coveragePct}%</div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${coveragePct}%;"></div>
+              </div>
+              <div style="font-size:0.88rem;"><strong>${digitizedTotal}/${totalTargetRiskPop}</strong> người • Mục tiêu Pilot: <strong>70–80%</strong></div>
+            </div>
+
+            <div class="panel-strong" style="margin:0;">
+              <div class="kpi-label">HỒ SƠ SỐ & LƯỢT CẬP NHẬT</div>
+              <div class="kpi-value">${digitizedTotal} HS</div>
+              <div style="margin-top:8px; font-size:0.92rem;"><strong>${totalUpdates}</strong> lượt cập nhật chỉ số sinh tồn (kể cả Offline)</div>
+            </div>
+
+            <div class="panel-strong" style="margin:0;">
+              <div class="kpi-label">CẢNH BÁO ĐỎ / CAM ĐANG QUẢN LÝ</div>
+              <div class="kpi-value" style="color:var(--red);">${highRiskList.length} ca</div>
+              <div style="margin-top:8px; font-size:0.92rem;">Đã tiếp nhận xử lý: <strong>${ackedHighRisk}/${highRiskList.length}</strong> ca</div>
+            </div>
+
+            <div class="panel-strong" style="margin:0;">
+              <div class="kpi-label">THỜI GIAN XỬ LÝ TRUNG BÌNH</div>
+              <div class="kpi-value" style="color:var(--blue);">2.5 phút</div>
+              <div style="margin-top:8px; font-size:0.92rem;">So với <strong>11.0 phút</strong> sổ giấy (Tiết kiệm <strong>77%</strong>)</div>
+            </div>
+          </div>
+
+          <div class="grid grid-2" style="margin-bottom:16px;">
+            <div class="panel">
+              <h3>Biểu đồ ca bệnh theo mùa / Nhóm bệnh đặc thù</h3>
+              ${renderDiseaseBarChartSVG(state.db.outbreaks)}
+            </div>
+            <div class="panel">
+              <h3>So sánh thời gian xử lý: Hồ sơ điện tử vs Sổ giấy</h3>
+              ${renderTimeComparisonSVG()}
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Tiến độ triển khai hồ sơ số theo từng Thôn / Bản</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Thôn / Bản</th>
+                    <th>Chỉ tiêu nhóm nguy cơ</th>
+                    <th>Hồ sơ số đã tạo</th>
+                    <th>Tỷ lệ bao phủ</th>
+                    <th>Ca Đỏ / Cam hiện tại</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${VILLAGES.map((v, idx) => {
+                    const inVil = citizens.filter(c => c.village === v.name);
+                    const baselinePerVil = [15, 14, 12, 14, 11][idx] || 10;
+                    const totalVilDigitized = baselinePerVil + inVil.length;
+                    const pct = Math.min(100, Math.round((totalVilDigitized / v.riskTargetPop) * 100));
+                    const redOrange = inVil.filter(c => ['red', 'orange'].includes(getRiskLevel(c))).length;
+                    return `
+                      <tr>
+                        <td><strong>${esc(v.name)}</strong></td>
+                        <td>${v.riskTargetPop} người</td>
+                        <td><strong>${totalVilDigitized}</strong> hồ sơ</td>
+                        <td>
+                          <strong>${pct}%</strong>
+                          <div class="progress-track" style="height:14px; margin:4px 0 0;">
+                            <div class="progress-fill" style="width:${pct}%;"></div>
+                          </div>
+                        </td>
+                        <td>${redOrange > 0 ? `<span class="badge badge-red">${redOrange} ca ưu tiên</span>` : '<span class="badge badge-green">0 ca</span>'}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      /* =====================================================================
+         18. MODAL CHI TIẾT (HỒ SƠ BỆNH NHÂN, XÁC NHẬN RESET)
+         ===================================================================== */
+      function openModal(htmlContent) {
+        const root = document.getElementById('modal-root');
+        root.innerHTML = `
+          <div class="modal-backdrop" onclick="if(event.target===this) app.closeModal()">
+            <div class="modal-box" role="dialog" aria-modal="true">
+              ${htmlContent}
+            </div>
+          </div>
+        `;
+      }
+
+      function closeModal() {
+        document.getElementById('modal-root').innerHTML = '';
+      }
+
+      function openStaffCitizenModal(citizenId) {
+        if (!state.currentUser || state.currentUser.role !== 'staff') return;
+        const c = state.db.citizens.find(x => x.id === citizenId);
+        if (!c) return;
+
+        openModal(`
+          <div class="flex-between" style="border-bottom:2px solid #111111; padding-bottom:10px; margin-bottom:14px;">
+            <div>
+              <h2 style="margin:0;">Hồ sơ chi tiết: ${esc(c.name)}</h2>
+              <div>${esc(c.village)} • CCCD: <code>${esc(c.cccd)}</code> • SĐT: <code>${esc(c.phone)}</code></div>
+            </div>
+            <button type="button" class="btn btn-sm" onclick="app.closeModal()">Đóng ✕</button>
+          </div>
+
+          <div class="grid grid-2" style="margin-bottom:14px;">
+            <div>
+              <p><strong>Mức cảnh báo hiện tại:</strong> ${renderRiskBadge(getRiskLevel(c))}</p>
+              <p><strong>Nhóm ưu tiên:</strong> ${esc(c.priorities.join(', ') || 'Không')}</p>
+              <p><strong>Tiền sử dịch tễ:</strong> ${esc(c.epiHistory || 'Chưa ghi nhận')}</p>
+              <form onsubmit="app.updateCitizenEpi(event, '${c.id}')">
+                <label class="form-label">Cập nhật ghi chú tiền sử / chuyên môn:</label>
+                <input name="epiHistory" type="text" class="form-control" value="${esc(c.epiHistory)}" style="margin-bottom:8px;">
+                <button type="submit" class="btn btn-primary btn-sm">Lưu ghi chú hồ sơ</button>
+              </form>
+            </div>
+            <div style="text-align:center;">
+              ${renderQRCodeSVG(c.qrCode, 130)}
+            </div>
+          </div>
+
+          <h3>Biểu đồ diễn biến Huyết áp & Đường huyết</h3>
+          ${renderVitalsTrendSVG(c.vitalsHistory)}
+
+          <h3 style="margin-top:14px;">Lịch sử 6 Chỉ số sinh tồn (${c.vitalsHistory.length} lượt)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Ngày giờ</th><th>HA</th><th>Nhịp tim</th><th>Nhiệt độ</th><th>SpO2</th><th>ĐH</th><th>BMI</th><th>Mức</th><th>Người nhập</th></tr>
+              </thead>
+              <tbody>
+                ${c.vitalsHistory.slice().reverse().map(v => `
+                  <tr>
+                    <td>${esc(v.date)}</td>
+                    <td>${v.sys}/${v.dia}</td>
+                    <td>${v.hr}</td>
+                    <td>${v.temp}</td>
+                    <td>${v.spo2}%</td>
+                    <td>${v.glucose}</td>
+                    <td>${v.bmi}</td>
+                    <td>${renderRiskBadge(v.level)}</td>
+                    <td>${esc(v.enteredBy)}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Tuân thủ dùng thuốc & Lịch sử sàng lọc</h3>
+          <p><strong>Thuốc:</strong> ${c.meds.length ? c.meds.map(m => `${esc(m.name)} (${m.takenToday ? 'Đã uống hôm nay' : 'Chưa uống'})`).join(' • ') : 'Không có'}</p>
+          <p><strong>Sàng lọc:</strong> ${c.screenings.length ? c.screenings.map(s => `${esc(s.date)}: ${esc(s.selected.join(', ') || 'Bình thường')} (${esc(s.note)})`).join(' | ') : 'Chưa có lượt sàng lọc'}</p>
+        `);
+      }
+
+      function promptResetDemo() {
+        openModal(`
+          <h2>Khôi phục dữ liệu mẫu ban đầu?</h2>
+          <p>Thao tác này sẽ đưa danh sách người dân, chỉ số sinh tồn, ổ dịch và phiếu hội chẩn về dữ liệu mẫu mặc định của đề tài thí điểm.</p>
+          <div class="flex-row" style="justify-content:flex-end;">
+            <button type="button" class="btn" onclick="app.closeModal()">Hủy bỏ</button>
+            <button type="button" class="btn btn-danger" onclick="app.confirmResetDemo()">Xác nhận khôi phục</button>
+          </div>
+        `);
+      }
+
+      /* =====================================================================
+         19. XỬ LÝ NGHIỆP VỤ & LƯU TRỮ DỮ LIỆU XUYÊN SUỐT CÁC VAI TRÒ
+         ===================================================================== */
+      function parseAndValidateVitals(form) {
+        const v = {
+          sys: Number(form.sys.value),
+          dia: Number(form.dia.value),
+          hr: Number(form.hr.value),
+          temp: Number(form.temp.value),
+          spo2: Number(form.spo2.value),
+          glucose: Number(form.glucose.value),
+          bmi: Number(form.bmi.value)
+        };
+        if (Object.values(v).some(x => Number.isNaN(x) || x <= 0)) {
+          showToast('Lỗi nhập liệu: Vui lòng kiểm tra tất cả 6 chỉ số phải là số hợp lệ lớn hơn 0.', 'red');
+          return null;
+        }
+        return v;
+      }
+
+      function saveVitalsForCitizen(citizenId, vitalsObj, enteredBy) {
+        const c = state.db.citizens.find(x => x.id === citizenId);
+        if (!c) return null;
+        const evalRes = evaluateVitals(vitalsObj);
+        c.vitalsHistory.push({
+          date: formatNow(),
+          sys: vitalsObj.sys,
+          dia: vitalsObj.dia,
+          hr: vitalsObj.hr,
+          temp: vitalsObj.temp,
+          spo2: vitalsObj.spo2,
+          glucose: vitalsObj.glucose,
+          bmi: vitalsObj.bmi,
+          level: evalRes.level,
+          enteredBy: enteredBy
+        });
+        if (evalRes.level === 'red') {
+          c.redAcknowledged = false;
+        }
+        recordSyncOperation(`Lưu 6 chỉ số cho ${c.name} (${evalRes.shortLabel})`);
+        return evalRes;
+      }
+
+      function processScreeningForCitizen(citizenId, selectedDiseases, note) {
+        const c = state.db.citizens.find(x => x.id === citizenId);
+        if (!c) return null;
+        const hasInfectious = selectedDiseases.includes('Sốt xuất huyết') || selectedDiseases.includes('Sốt rét');
+        const hasOther = selectedDiseases.length > 0;
+        const riskLevel = hasInfectious ? 'high' : (hasOther ? 'medium' : 'low');
+
+        c.screenings.unshift({
+          date: formatNow().slice(0, 10),
+          selected: selectedDiseases,
+          risk: riskLevel === 'high' ? 'Cao' : (riskLevel === 'medium' ? 'Trung bình' : 'Thấp'),
+          note: note || (hasOther ? 'Ghi nhận qua checklist sàng lọc.' : 'Không có triệu chứng bất thường.')
+        });
+
+        // Nếu phát hiện bệnh truyền nhiễm -> tự động cập nhật bảng giám sát ổ dịch của Trạm Y tế xã
+        selectedDiseases.forEach(dis => {
+          if (['Sốt xuất huyết', 'Sốt rét', 'Viêm phổi / Cúm mùa', 'Tiêu hóa do nguồn nước', 'Ký sinh trùng / Ngoài da'].includes(dis)) {
+            const existing = state.db.outbreaks.find(o => o.village === c.village && o.disease === dis && o.status !== 'Đã kiểm soát');
+            if (existing) {
+              existing.cases = Number(existing.cases) + 1;
+              existing.date = formatNow().slice(0, 10);
+            } else {
+              state.db.outbreaks.unshift({
+                id: 'OD' + String(state.db.outbreaks.length + 1).padStart(2, '0'),
+                date: formatNow().slice(0, 10),
+                village: c.village,
+                disease: dis,
+                cases: 1,
+                status: 'Đang theo dõi',
+                note: `Tự động ghi nhận từ sàng lọc tại ${c.village} (${note || 'chờ xác minh lâm sàng'}).`
+              });
+            }
+          }
+        });
+
+        recordSyncOperation(`Sàng lọc bệnh cho ${c.name} (${selectedDiseases.join(', ') || 'Bình thường'})`);
+
+        if (riskLevel === 'high') {
+          return {
+            level: 'high',
+            title: 'NGUY CƠ TRUYỀN NHIỄM CAO (' + selectedDiseases.join(', ') + ')',
+            advice: `Hệ thống đã tự động gắn thẻ vị trí ${c.village} và báo về Trạm Y tế xã để khoanh vùng theo mùa. Vui lòng ngủ màn, cách ly tương đối và đến Trạm Y tế xét nghiệm sớm trong ngày.`
+          };
+        }
+        if (riskLevel === 'medium') {
+          return {
+            level: 'medium',
+            title: 'CẦN THEO DÕI TRIỆU CHỨNG (' + selectedDiseases.join(', ') + ')',
+            advice: 'Đã lưu vào hồ sơ sức khỏe và báo Trạm Y tế xã. Uống nước đun sôi để nguội, giữ ấm, theo dõi nhiệt độ và đi khám nếu triệu chứng nặng thêm.'
+          };
+        }
+        return {
+          level: 'low',
+          title: 'CHƯA GHI NHẬN DẤU HIỆU BỆNH ĐẶC THÙ',
+          advice: 'Tiếp tục giữ vệ sinh nguồn nước, ngủ màn phòng muỗi và kiểm tra sức khỏe định kỳ.'
+        };
+      }
+
+      /* =====================================================================
+         20. RENDER TỔNG THỂ
+         ===================================================================== */
+      function renderMain() {
+        const root = document.getElementById('app-root');
+        let html = '';
+        switch (state.view) {
+          case 'landing':
+            html = renderLandingView();
+            break;
+          case 'first-aid-public':
+            html = renderFirstAidContent(true);
+            break;
+          case 'login-citizen':
+            html = renderLoginPortal('citizen');
+            break;
+          case 'login-staff':
+            html = renderLoginPortal('staff');
+            break;
+          case 'citizen':
+            html = renderCitizenWorkspace();
+            break;
+          case 'staff':
+            html = renderStaffWorkspace();
+            break;
+          default:
+            html = renderLandingView();
+        }
+        root.innerHTML = html;
+      }
+
+      function renderAll() {
+        renderOfflineBar();
+        renderHeader();
+        renderToast();
+        renderMain();
+      }
+
+      /* =====================================================================
+         21. API GẮN SỰ KIỆN TOÀN CỤC (window.app)
+         ===================================================================== */
+      window.app = {
+        navigate,
+        handleRoleLogin,
+        handleRegisterSubmit,
+        logout,
+        clearToast,
+        closeModal,
+        promptResetDemo,
+
+        handleBrandClick: function () {
+          if (!state.currentUser) navigate('landing');
+        },
+
+        toggleLang: function () {
+          state.lang = state.lang === 'vi' ? 'cotu' : 'vi';
+          renderAll();
+        },
+
+        toggleSimulateOffline: function () {
+          state.isSimulatedOffline = true;
+          showToast('Đã bật chế độ giả lập Mất sóng (Offline). Mọi thao tác lưu mới sẽ vào hàng đợi cục bộ.', 'yellow');
+          renderOfflineBar();
+        },
+
+        reconnectAndSync: function () {
+          state.isSimulatedOffline = false;
+          const count = state.db.syncQueue.length;
+          state.db.syncQueue = [];
+          saveDB();
+          showToast(count > 0 ? `Đã kết nối lại mạng và đồng bộ thành công ${count} bản ghi chờ!` : 'Đã kết nối lại mạng trực tuyến.', 'green');
+          renderAll();
+        },
+
+        syncNow: function () {
+          const count = state.db.syncQueue.length;
+          state.db.syncQueue = [];
+          saveDB();
+          showToast(`Đã đồng bộ thành công ${count} bản ghi lên hệ thống.`, 'green');
+          renderAll();
+        },
+
+        confirmResetDemo: function () {
+          closeModal();
+          state.db = createInitialDB();
+          saveDB();
+          showToast('Đã khôi phục toàn bộ dữ liệu mẫu ban đầu.', 'green');
+          renderAll();
+        },
+
+        setFirstAidFilter: function (id) {
+          state.firstAidFilter = id || 'all';
+          renderMain();
+        },
+
+        // Auth mode switcher inside each login portal
+        setAuthMode: function (mode) {
+          state.authMode = mode === 'register' ? 'register' : 'login';
+          state.lastRegisteredAccount = null;
+          renderMain();
+        },
+        quickLoginRegistered: function () {
+          const acc = state.lastRegisteredAccount;
+          if (!acc) return;
+          state.currentUser = acc;
+          state.lastRegisteredAccount = null;
+          if (acc.role === 'citizen') {
+            state.activeCitizenId = acc.citizenId;
+            state.citizenTab = 'profile';
+            showToast(`Chào mừng ${acc.name} đến với Cổng Người dân!`, 'green');
+            navigate('citizen');
+          } else if (acc.role === 'staff') {
+            state.staffTab = 'triage';
+            showToast(`Chào mừng ${acc.name} đến với Cổng Cán bộ Y tế xã!`, 'green');
+            navigate('staff');
+          }
+        },
+
+        // Citizen actions
+        switchFamilyMember: function (fid) {
+          state.activeCitizenId = fid;
+          state.lastVitalsResult = null;
+          state.lastScreeningResult = null;
+          renderMain();
+        },
+        setCitizenTab: function (tab) {
+          state.citizenTab = tab;
+          state.lastVitalsResult = null;
+          state.lastScreeningResult = null;
+          renderMain();
+        },
+        stepVal: function (inputId, delta, min, max, decimals) {
+          const el = document.getElementById(inputId);
+          if (!el) return;
+          let val = parseFloat(el.value);
+          if (Number.isNaN(val)) val = min;
+          val = Math.min(max, Math.max(min, val + delta));
+          el.value = decimals ? val.toFixed(decimals) : Math.round(val);
+        },
+        calcBmi: function (hId, wId, bmiId) {
+          const h = parseFloat(document.getElementById(hId).value);
+          const w = parseFloat(document.getElementById(wId).value);
+          if (h > 40 && w > 2) {
+            const hm = h / 100;
+            document.getElementById(bmiId).value = (w / (hm * hm)).toFixed(1);
+          }
+        },
+        submitCitizenVitals: function (e, cid) {
+          e.preventDefault();
+          const v = parseAndValidateVitals(e.target);
+          if (!v) return;
+          const res = saveVitalsForCitizen(cid, v, state.currentUser.name);
+          state.lastVitalsResult = res;
+          showToast(`Đã lưu 6 chỉ số sinh tồn! Phân tầng: ${res.shortLabel}.`, res.level === 'red' ? 'red' : (res.level === 'orange' ? 'orange' : 'green'));
+          renderAll();
+        },
+        toggleMedTaken: function (cid, mid) {
+          const c = state.db.citizens.find(x => x.id === cid);
+          if (!c) return;
+          const m = c.meds.find(x => x.id === mid);
+          if (!m) return;
+          m.takenToday = !m.takenToday;
+          if (m.takenToday) m.lastTaken = formatNow().slice(0, 10);
+          recordSyncOperation(`${m.takenToday ? 'Đã uống' : 'Bỏ dấu'} thuốc ${m.name} (${c.name})`);
+          showToast(m.takenToday ? `Đã đánh dấu uống thuốc "${m.name}".` : `Đã bỏ đánh dấu "${m.name}".`, 'green');
+          renderAll();
+        },
+        submitCitizenScreening: function (e, cid) {
+          e.preventDefault();
+          const checks = Array.from(e.target.querySelectorAll('input[name="symptom"]:checked')).map(i => i.value);
+          const note = (e.target.note.value || '').trim();
+          state.lastScreeningResult = processScreeningForCitizen(cid, checks, note);
+          showToast('Đã lưu kết quả sàng lọc bệnh đặc thù vùng cao.', 'green');
+          renderAll();
+        },
+
+        // Staff actions
+        setStaffTab: function (tab) {
+          state.staffTab = tab;
+          renderMain();
+        },
+        setStaffFilter: function (key, val) {
+          if (key === 'risk') state.staffFilterRisk = val;
+          if (key === 'village') state.staffFilterVillage = val;
+          if (key === 'priority') state.staffFilterPriority = val;
+          if (key === 'query') state.staffFilterQuery = val;
+          renderMain();
+        },
+        toggleStaffAssistedForm: function () {
+          state.staffShowAssistedForm = !state.staffShowAssistedForm;
+          renderMain();
+        },
+        acknowledgeRed: function (cid) {
+          const c = state.db.citizens.find(x => x.id === cid);
+          if (!c) return;
+          c.redAcknowledged = true;
+          recordSyncOperation(`Xác nhận tiếp nhận ca Đỏ: ${c.name}`);
+          showToast(`Đã xác nhận tiếp nhận xử lý ca khẩn cấp: ${c.name}.`, 'green');
+          renderAll();
+        },
+        submitStaffQuickVitals: function (e) {
+          e.preventDefault();
+          const v = parseAndValidateVitals(e.target);
+          if (!v) return;
+          const cid = e.target.citizenId.value;
+          const res = saveVitalsForCitizen(cid, v, state.currentUser.name);
+          state.staffShowAssistedForm = false;
+          showToast(`Đã cập nhật chỉ số tại trạm (${res.shortLabel}).`, res.level === 'red' ? 'red' : 'green');
+          renderAll();
+        },
+        openStaffCitizenModal,
+        updateCitizenEpi: function (e, cid) {
+          e.preventDefault();
+          const c = state.db.citizens.find(x => x.id === cid);
+          if (!c) return;
+          c.epiHistory = (e.target.epiHistory.value || '').trim();
+          recordSyncOperation(`Cập nhật ghi chú chuyên môn cho ${c.name}`);
+          showToast('Đã lưu ghi chú chuyên môn vào hồ sơ.', 'green');
+          openStaffCitizenModal(cid);
+          renderOfflineBar();
+        },
+        submitNewOutbreak: function (e) {
+          e.preventDefault();
+          const f = e.target;
+          state.db.outbreaks.unshift({
+            id: 'OD' + String(state.db.outbreaks.length + 1).padStart(2, '0'),
+            date: formatNow().slice(0, 10),
+            village: f.village.value,
+            disease: f.disease.value,
+            cases: Number(f.cases.value) || 1,
+            status: f.status.value,
+            note: (f.note.value || '').trim() || 'Ghi nhận giám sát tại trạm.'
+          });
+          recordSyncOperation(`Ghi nhận ổ dịch ${f.disease.value} tại ${f.village.value}`);
+          showToast('Đã thêm bản ghi giám sát ổ dịch theo mùa.', 'green');
+          renderAll();
+        },
+        updateOutbreakStatus: function (oid, newStatus) {
+          const o = state.db.outbreaks.find(x => x.id === oid);
+          if (!o) return;
+          o.status = newStatus;
+          recordSyncOperation(`Cập nhật trạng thái ổ dịch ${o.id}: ${newStatus}`);
+          showToast(`Đã chuyển trạng thái điểm dịch ${o.village} sang "${newStatus}".`, 'green');
+          renderAll();
+        },
+        handleTeleImageUpload: function (input) {
+          const file = input.files && input.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            // Nén nhẹ qua Canvas để an toàn cho localStorage 100% offline
+            const img = new Image();
+            img.onload = function () {
+              const canvas = document.createElement('canvas');
+              const maxW = 540;
+              const scale = img.width > maxW ? (maxW / img.width) : 1;
+              canvas.width = Math.round(img.width * scale);
+              canvas.height = Math.round(img.height * scale);
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              state.teleImageData = canvas.toDataURL('image/jpeg', 0.72);
+              const wrap = document.getElementById('tele-img-preview-wrap');
+              if (wrap) wrap.innerHTML = `<img src="${state.teleImageData}" alt="Ảnh tổn thương xem trước" class="lesion-preview">`;
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        },
+        previewTelePatient: function () {},
+        submitTelemedicine: function (e) {
+          e.preventDefault();
+          const f = e.target;
+          const cid = f.citizenId.value;
+          const c = state.db.citizens.find(x => x.id === cid);
+          if (!c) return;
+          const lv = getLatestVital(c);
+          const snap = lv
+            ? `HA: ${lv.sys}/${lv.dia} • NT: ${lv.hr} • Nhiệt độ: ${lv.temp}°C • SpO2: ${lv.spo2}% • ĐH: ${lv.glucose}`
+            : 'Chưa có chỉ số đo gần nhất';
+          state.db.telemedicine.unshift({
+            id: 'HC' + String(state.db.telemedicine.length + 1).padStart(3, '0'),
+            date: formatNow(),
+            citizenId: c.id,
+            citizenName: c.name,
+            village: c.village,
+            vitalsSnap: snap,
+            symptoms: (f.symptoms.value || '').trim(),
+            imageData: state.teleImageData || '',
+            specialistNote: '',
+            decision: 'Chờ phản hồi'
+          });
+          state.teleImageData = '';
+          recordSyncOperation(`Gửi phiếu hội chẩn cho ${c.name}`);
+          showToast(`Đã gửi phiếu hội chẩn trực tuyến cho bệnh nhân ${c.name}.`, 'green');
+          renderAll();
+        },
+        updateTeleDecision: function (e, tid) {
+          e.preventDefault();
+          const tk = state.db.telemedicine.find(x => x.id === tid);
+          if (!tk) return;
+          tk.specialistNote = (e.target.specialistNote.value || '').trim();
+          tk.decision = e.target.decision.value;
+          recordSyncOperation(`Cập nhật phản hồi hội chẩn ${tid}: ${tk.decision}`);
+          showToast(`Đã lưu ý kiến chuyên gia & quyết định "${tk.decision}".`, 'green');
+          renderAll();
+        },
+        setReferralCitizen: function (cid) {
+          state.referralCitizenId = cid;
+          renderMain();
+        },
+        jumpToReferral: function (cid) {
+          closeModal();
+          state.referralCitizenId = cid;
+          state.staffTab = 'referral';
+          renderMain();
+          window.scrollTo(0, 0);
+        }
+      };
+
+      // Lắng nghe trạng thái mạng thực của trình duyệt
+      window.addEventListener('online', function () {
+        state.realOnline = true;
+        renderOfflineBar();
+      });
+      window.addEventListener('offline', function () {
+        state.realOnline = false;
+        renderOfflineBar();
+      });
+
+      // Khởi chạy ứng dụng
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
